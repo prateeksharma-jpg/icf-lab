@@ -16,7 +16,15 @@ Interactive companion to *Introduction to Corporate Finance* (IIM Udaipur, 2026)
 - **DDM Builder:** one-period, stable-growth, two-stage and three-stage models, with every dividend and its PV, the terminal value, and a sensitivity table. The class examples are one click away.
 - **Growth engine & PVGO:** retention × ROE year by year (book value, EPS, DPS), payout changes, and value = assets in place + PVGO.
 - **How high can growth go?:** the Apple vs World point, that stable growth must stay below the economy's growth (g < R<sub>f</sub>), and why value explodes as g → r.
-- **Real companies:** implied growth, PVGO and retention × ROE for nine Indian dividend payers (data as of 25 Nov 2026), plus a dividend-model fit check (Infosys vs Tata Steel).
+- **Real companies:** the assets-in-place vs PVGO split and retention × ROE for nine Indian dividend payers (data as of 25 Nov 2026), plus a dividend-model fit check (Infosys vs Tata Steel).
+- **Concept checks:** 14 reasoning questions with explanations.
+- **Concept application practice:** 5 cases (2 medium, then 3 hard).
+
+**Session 13: Changing payouts, PVGO and relative valuation**
+- **Start here:** sector P/Es vs the Nifty 50 (NSE, 30 Nov 2026) and full session notes: payout changes and their timing, the class example (₹108.69), assets in place + PVGO and the four kinds of company (Exxon 2020), relative valuation in four steps, trailing vs forward P/E, the justified P/E and its three drivers, and the P/E thumb rule.
+- **Payout switch & PVGO:** EPS and DPS year by year when the payout ratio changes, the value, its PVGO, and the comparison with switching today.
+- **Relative valuation lab:** value 16 Indian FMCG, IT and bank shares from their peers' P/E, P/B or P/S (median or average), with notes on why each company's multiple differs.
+- **Justified P/E & drivers:** justified trailing and forward P/E, the verdict against the actual P/E, the growth implied by the price, and interactive views of the growth, risk and efficiency drivers. Slides 197 and 198 are presets.
 - **Concept checks:** 14 reasoning questions with explanations.
 - **Concept application practice:** 5 cases (2 medium, then 3 hard).
 

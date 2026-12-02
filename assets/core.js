@@ -175,7 +175,7 @@
     const rel = tol ?? 0.01;
     return Math.abs(user - ans) <= Math.max(rel * Math.abs(ans), unit === 'x' ? 0.006 : 0.011);
   }
-  const showAns = (v, unit) => unit === '%' ? F.pct(v, 2) : unit === 'x' ? F.n(v, 3) : unit === 'cr' ? '₹' + F.big(v, 1) + ' cr' : unit === '₹' ? '₹' + F.big(v, 2) : F.n(v, 2);
+  const showAns = (v, unit) => unit === '%' ? F.pct(v, 2) : unit === 'x' ? F.n(v, 3) : unit === 'cr' ? '₹' + F.big(v, 1) + ' cr' : unit === '₹' ? '₹' + F.big(v, 2) : unit === 'year' ? 'year ' + F.n(v, 0) : F.n(v, 2);
 
   /* Problem component.
      p = {id,title,topic,level,story(d),data,solve(d)->{...}, parts:[{key,label,unit,tol}], hints:[], steps(d,r)->[{t,html}], takeaway(d,r)} */
@@ -200,7 +200,7 @@
     body.append(h('div', { class: 'story', html: p.story(d) }));
     const partsBox = h('div');
     const rows = p.parts.map(pt => {
-      const inp = h('input', { type: 'text', inputmode: 'decimal', placeholder: pt.unit === '%' ? 'e.g. 12.34' : pt.unit === 'x' ? 'e.g. 1.234' : 'number', 'aria-label': pt.label });
+      const inp = h('input', { type: 'text', inputmode: 'decimal', placeholder: pt.unit === '%' ? 'e.g. 12.34' : pt.unit === 'x' ? 'e.g. 1.234' : pt.unit === 'year' ? 'e.g. 1' : 'number', 'aria-label': pt.label });
       if (st.inputs && st.inputs[pt.key] != null) inp.value = st.inputs[pt.key];
       const mark = h('span', { class: 'mark' });
       const row = h('div', { class: 'part' }, h('div', { html: pt.label }), h('div', { class: 'inp' }, inp, h('span', { class: 'unit' }, pt.unit === '%' ? '%' : pt.unit === 'x' ? '' : pt.unit === 'cr' ? 'cr' : pt.unit || '')), mark);

@@ -28,6 +28,15 @@ Interactive companion to *Introduction to Corporate Finance* (IIM Udaipur, 2026)
 - **Concept checks:** 14 reasoning questions with explanations.
 - **Concept application practice:** 5 cases (2 medium, then 3 hard).
 
+**Session 14: Evaluating investments**
+- **Start here:** India's tax rate, tax depreciation and inflation at a glance, and full session notes: incremental (with minus without) cash flows, sunk costs, side effects, opportunity costs, allocated overheads, after-tax cash flows and depreciation tax savings, the sale of assets, working capital, inflation, financing, and timing, with every class example worked out.
+- **Incremental or not?:** a 12-item include-or-leave-out exercise, and class examples 1–4 with each item switched on and off.
+- **Project cash-flow builder:** year-by-year cash flows and NPV with straight-line or WDV depreciation, working capital and the after-tax sale; class example 7, Bhimsen and Lakme are presets; switch on common mistakes to see their cost.
+- **Timing & inflation:** the timber-cutting timing example with a discount-rate slider, and real versus nominal discounting.
+- **Real-world inputs:** India's corporate tax rate (25.17%), WDV depreciation rates and the present value of their tax savings, CPI inflation (October 2026) and the real risk-free rate, with sources.
+- **Concept checks:** 14 reasoning questions with explanations.
+- **Concept application practice:** 5 cases (2 medium, then 3 hard).
+
 Open `index.html` in a browser; there is no build step. Links: `#s12/builder` opens a session and tab; old links without a session prefix (such as `#cases`) open Session 11. Progress is stored only in the student's browser.
 
-Market data are approximate teaching inputs compiled from public sources (screener.in, stockanalysis.com, Yahoo Finance price and dividend histories, company filings, Damodaran's datasets). They are not investment advice.
+Market data are approximate teaching inputs compiled from public sources (screener.in, stockanalysis.com, Yahoo Finance price and dividend histories, company filings, Damodaran's datasets, PwC Worldwide Tax Summaries, the Income Tax Department, MoSPI and the RBI). They are not investment advice.

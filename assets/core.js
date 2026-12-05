@@ -179,6 +179,8 @@
 
   /* Problem component.
      p = {id,title,topic,level,story(d),data,solve(d)->{...}, parts:[{key,label,unit,tol}], hints:[], steps(d,r)->[{t,html}], takeaway(d,r)} */
+  // usage signal for the anonymous engagement tracker (assets/track.js): ck = case check, sv = first solve, mq = concept-check answer
+  const act = k => { try { G.dispatchEvent(new CustomEvent('icf:act', { detail: k })); } catch (e) {} };
   function problem(p, mount, onStatus) {
     const store = Store.get('icf-progress', {});
     const st = store[p.id] || {};
@@ -231,7 +233,9 @@
       });
       score.textContent = `${ok} / ${rows.length} correct` + (ok === rows.length ? ' 🎉' : '');
       const all = Store.get('icf-progress', {});
-      all[p.id] = Object.assign(all[p.id] || {}, { tried: true, inputs, solved: (all[p.id] && all[p.id].solved) || ok === rows.length });
+      const was = !!(all[p.id] && all[p.id].solved);
+      all[p.id] = Object.assign(all[p.id] || {}, { tried: true, inputs, solved: was || ok === rows.length });
+      act('ck'); if (!was && ok === rows.length) act('sv');
       Store.set('icf-progress', all);
       btnSol.disabled = false; btnSol.textContent = 'Show solution';
       setStatus(); onStatus && onStatus();
@@ -270,7 +274,7 @@
       ex.innerHTML = '';
       ex.append(h('div', { class: 'explain', html: (right ? '<b style="color:var(--good)">✓ Correct.</b> ' : '<b style="color:var(--bad)">✗ Not quite.</b> ' + ((q.whyWrong && q.whyWrong[i]) ? q.whyWrong[i] + ' ' : '')) + q.why }),
         h('button', { class: 'btn small', style: { marginTop: '8px' }, onclick: () => { btns.forEach(b => { b.disabled = false; b.classList.remove('right', 'wrong'); }); ex.innerHTML = ''; } }, 'Try again'));
-      const all = Store.get('icf-quiz', {}); all[key] = all[key] || right; Store.set('icf-quiz', all);
+      const all = Store.get('icf-quiz', {}); all[key] = all[key] || right; Store.set('icf-quiz', all); act('mq');
       onDone && onDone();
     }
     mount.append(box);

@@ -76,15 +76,15 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 15 · Unequal lives, excess capacity and investment criteria'),
-      h('h1', null, 'Comparing machines, charging for spare capacity, and judging a project'),
-      h('p', { class: 'lede', html: 'Three questions a manager meets every year. Two machines do the same job but last for different numbers of years: which is cheaper? A new product wants to use a machine that is idle anyway: is that free? And a project\'s cash flows are known: how fast does it pay back, what return does it earn, and does it add value? The tools are the <b>equivalent annual cost (EAC)</b>, the <b>cost of excess capacity</b>, and the four criteria <b>payback, discounted payback, IRR and NPV</b>.' }),
+      h('h1', null, 'Unequal lives, the cost of excess capacity, and investment criteria'),
+      h('p', { class: 'lede', html: 'This session covers three topics. The first is the choice between machines that do the same job but have different lives. The second is the cost of using idle (excess) capacity. The third is the evaluation of a project by four criteria. The tools are the <b>equivalent annual cost (EAC)</b>, the <b>cost of excess capacity</b>, and the four criteria <b>payback, discounted payback, IRR and NPV</b>.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('eac') }, 'Compare two machines →'),
         h('button', { class: 'btn', onclick: () => go('criteria') }, 'Payback, IRR & NPV'),
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · The class examples in four numbers'),
+      h('h2', null, '1 · Key results from the class examples'),
       h('div', { class: 'grid g2' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '10.61 vs 11.45'), h('div', { class: 'l' }, 'Example 8: EAC of machine A (3 years) and machine B (2 years) at 6%. A is cheaper per year, although its costs over one life are higher (28.37 against 21.00).')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '₹1,38,012.80'), h('div', { class: 'l' }, 'Example 9: the cost of using excess capacity that brings a ₹10 lakh machine purchase forward by one year, at 12%.')),
@@ -92,7 +92,7 @@
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '26.55% vs 37.63%'), h('div', { class: 'l' }, 'IRRs of projects A and B. B has the higher IRR, but A has the higher NPV at any rate below 12.5%.')))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · The session in one picture'),
+      h('h2', null, '2 · Summary of the session'),
       h('div', { class: 'pipe' },
         ...[['1', 'Unequal lives', 'Do not compare costs per machine'],
         ['2', 'EAC', 'PV of all costs ÷ annuity factor'],
@@ -184,7 +184,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Two machines, two lives: which is cheaper per year?'),
+      h('h2', null, 'Equivalent annual cost: machines with unequal lives'),
       h('p', { class: 'lede', html: 'Enter each machine\'s price, yearly running cost and life. The lab follows the class\'s two steps: the <b>present value of all costs over one life</b>, then the <b>equal yearly amount</b> with the same present value (the EAC). Both machines are replaced with identical ones for as long as the job lasts.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...EAC_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' },
@@ -250,7 +250,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Is spare capacity free? The cost of bringing purchases forward'),
+      h('h2', null, 'The cost of excess capacity'),
       h('p', { class: 'lede', html: 'Using an idle machine or a spare printer costs nothing today, but it can make the company buy the next machine <b>sooner</b>, or make every future machine <b>wear out faster</b>. The cost of the excess capacity is the present value of all future purchases <b>with</b> the new use minus <b>without</b> it.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...CAP_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' },
@@ -307,7 +307,7 @@
     buildGrid();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Four criteria on one project'),
+      h('h2', null, 'Payback, discounted payback, IRR and NPV of one project'),
       h('p', { class: 'lede', html: 'Type in a project\'s cash flows (an outflow as a negative number). The lab works out the <b>payback</b> and <b>discounted payback</b> (each year\'s cash flow coming in evenly over the year, as in class), the <b>NPV</b>, and the <b>IRR</b>: the discount rate at which the NPV is exactly zero. The chart shows where each running total crosses zero.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...CF_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildGrid(); draw(); } }, t)))));
     el.append(h('div', { class: 'card' }, h('h3', null, 'Cash flows'), grid),
@@ -353,7 +353,7 @@
     function npvOfAt(r) { return npvOf(s.A, r) >= npvOf(s.B, r) ? 'A' : 'B'; }
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation · class example (spreadsheet, sheet 2)'),
-      h('h2', null, 'When IRR and NPV disagree: the NPV profile'),
+      h('h2', null, 'The NPV profile and conflicts between IRR and NPV'),
       h('p', { class: 'lede', html: 'An <b>NPV profile</b> plots a project\'s NPV against the discount rate. It falls as the rate rises and cuts the axis at the <b>IRR</b>. Project B gets its money back fast, so its IRR is higher; project A\'s money comes later, so its NPV falls faster as the rate rises. Move r across the <b>crossover rate</b> and watch the NPV ranking flip.' }),
       grid, h('div', { class: 'grid side' }, out, chart)));
     draw();
@@ -415,7 +415,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s15-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each rule.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

@@ -64,7 +64,7 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 14 · Evaluating investments'),
-      h('h1', null, 'Which cash flows does a project really create?'),
+      h('h1', null, 'Incremental cash flows in project evaluation'),
       h('p', { class: 'lede', html: 'A project is worth the present value of the cash flows it adds to the company, discounted at a rate that matches their risk. This session is about getting those cash flows right: only <b>incremental</b> cash flows count, always <b>after tax</b>, including <b>working capital</b> and the <b>sale of assets</b> at the end, with inflation and financing handled consistently. It ends with a question that a positive NPV does not answer: <b>when</b> to invest.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('incremental') }, 'Sort the cash flows →'),
@@ -72,7 +72,7 @@
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · The numbers an Indian project uses today'),
+      h('h2', null, '1 · Current Indian inputs for project evaluation'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '25.17%'), h('div', { class: 'l' }, 'corporate tax rate most large companies pay (22% + surcharge + cess)')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '15%'), h('div', { class: 'l' }, 'tax depreciation on most plant and machinery, written-down value')),
@@ -80,7 +80,7 @@
       h('p', { class: 'muted', style: { marginTop: '10px' } }, 'Every rupee of depreciation saves 25 paise of tax for most large Indian companies. A 15% written-down-value rate means a machine is written off fastest in its first years, which is when that saving is worth most. And with inflation running at 6%, mixing real and nominal numbers can change a decision. The Real-world inputs tab explains each figure and its source.')));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · The session in one picture'),
+      h('h2', null, '2 · Summary of the session'),
       h('div', { class: 'pipe' },
         ...[['1', 'With minus without', 'Only incremental cash flows count'],
         ['2', 'Leave out', 'Sunk costs, allocated overheads, interest'],
@@ -88,7 +88,7 @@
         ['4', 'After tax', 'Profit × (1 − T) + T × depreciation'],
         ['5', 'Working capital', 'Outflow as it builds, inflow at the end'],
         ['6', 'The end', 'Sale value after tax, clean-up costs'],
-        ['7', 'Discount', 'Real with real, nominal with nominal'],
+        ['7', 'Discount', 'Inflation: real and nominal cash flows and rates'],
         ['8', 'Timing', 'Best start date = highest value today']].map(([n, a, b]) => h('div', { class: 'pnode' }, h('div', { class: 'n' }, 'Step ' + n), h('div', { class: 'v' }, a), h('div', { class: 'd', html: b }))))));
   }
 
@@ -132,7 +132,7 @@
     }
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Sorting exercise'),
-      h('h2', null, 'Mewar Dairy launches ice cream: which items go into the NPV?'),
+      h('h2', null, 'Mewar Dairy ice-cream launch: identifying incremental cash flows'),
       h('p', { class: 'lede', html: 'For each item, ask one question: <b>would the company\'s cash flow be different without the project?</b> Press Include or Leave out to see the explanation.' }),
       h('div', { class: 'row' }, tally, h('button', { class: 'btn small', onclick: () => { Object.keys(ans).forEach(k => delete ans[k]); drawList(); upd(); } }, 'Start again'))));
     el.append(list);
@@ -174,7 +174,7 @@
         h('div', { class: 'callout ' + (right ? 'good' : 'bad'), html: right ? `<b>This is the class answer: ${F.n(best.v, 3)} ${cur.unit}.</b>` : `<b>A mistake is switched on.</b> The class answer is ${F.n(best.v, 3)} ${cur.unit}; this choice is off by ${F.n(Math.abs(out.v - best.v), 3)}.` }));
     }
     const pick = seg(EX.map(e => ({ v: e.k, t: e.t })), cur.k, v => { cur = EX.find(e => e.k === v); draw(); });
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Class examples'), h('h2', null, 'Switch each item on and off'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Class examples'), h('h2', null, 'Effect of each item on the NPV'),
       h('p', { class: 'muted' }, 'Tick or untick each item to see how getting it wrong changes the answer. All boxes start unticked: set them the way the class did.'), pick, body));
     draw();
   }
@@ -329,7 +329,7 @@
     }
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation · class example 6'),
-      h('h2', null, 'When should the timber be cut?'),
+      h('h2', null, 'Optimal timing of investment: the timber example'),
       h('p', { class: 'lede', html: 'The trees grow every year, so cutting later brings more money, but later money is worth less today. Find the year with the highest value <b>today</b>. Move r and watch the best year change.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Class cases:'), ...[0.10, 0.18, 0.20, 0.05].map(r => h('button', { class: 'btn small', onclick: () => { st.r = r; rs.set(r); draw(); } }, 'r = ' + P(r, 0)))),
       rs, out, chart));
@@ -359,7 +359,7 @@
     const iS = slider('Expected inflation', 0, 0.12, 0.0001, q.i, v => P(v, 2), v => { q.i = v; drawQ(); });
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Real with real, nominal with nominal'),
+      h('h2', null, 'Inflation: real and nominal cash flows and rates'),
       h('p', { class: 'lede' }, 'A project costs 100 today and earns 40 a year for three years in today\'s prices. Market rates are nominal. Compare the two consistent methods with the two mistakes.'),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Inflation:'),
         h('button', { class: 'btn small', onclick: () => { q.i = 0.0609; iS.set(q.i); drawQ(); } }, 'CPI, Oct 2026: 6.09%'),
@@ -428,7 +428,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s14-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each rule.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

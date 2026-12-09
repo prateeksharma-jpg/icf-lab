@@ -6,9 +6,9 @@
   const T = (head, rows) => '<div class="tblwrap"><table class="tbl"><tr>' + head.map(x => `<th>${x}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table></div>';
 
   N.start = {
-    title: 'Session 16 notes: when IRR misleads, capital rationing, uncertainty and the Neogi case',
+    title: 'Session 16 notes: IRR pitfalls, capital rationing, uncertainty and the Neogi case',
     sections: [
-      ['1. The IRR rule, and the five ways it can mislead',
+      ['1. The IRR rule and its five pitfalls',
         `<p>Session 15 introduced the <b>internal rate of return (IRR)</b>: the discount rate at which a project's NPV is exactly zero. The usual rule is <b>accept if IRR &gt; r</b>, where r is the cost of capital (slide 222). For a project that costs money today and brings money in later, this rule gives the same answer as "accept if NPV &gt; 0".</p>
         <p>Slides 223 to 228 cover the cases where the IRR rule goes wrong. Each one is explained below:</p>
         <ol><li>lending or borrowing?</li><li>multiple rates of return;</li><li>mutually exclusive projects;</li><li>more than one opportunity cost of capital;</li><li>the reinvestment assumption.</li></ol>

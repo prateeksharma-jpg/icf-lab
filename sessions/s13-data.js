@@ -89,13 +89,13 @@
     const ctl = h('div'), tableBox = h('div'), res = h('div'), chart = h('div'), insight = h('div');
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, `Real world · data as of ${AS_OF}`),
-      h('h2', null, 'Relative valuation lab: value a company from its peers'),
+      h('h2', null, 'Relative valuation using comparable companies'),
       h('p', { class: 'lede', html: 'Pick a sector and a target company. The lab uses the other companies in that sector as comparables, computes their multiple, takes the average or median, and applies it to the target\'s own EPS (or book value, or sales). Compare the result with the actual share price, then read why the market may be paying more or less.' })));
     host.append(h('div', { class: 'grid side' }, h('div', { class: 'card' }, ctl), h('div', null, h('div', { class: 'card' }, res, insight), h('div', { class: 'card' }, h('h3', null, 'The comparables'), tableBox, chart))));
 
     // sector P/E card (the naive rule)
     const idxBox = h('div');
-    host.append(h('div', { class: 'card' }, h('h3', null, 'Why you cannot compare every P/E with the market\'s'),
+    host.append(h('div', { class: 'card' }, h('h3', null, 'Why a P/E should not be compared with the market P/E'),
       h('p', { class: 'muted', html: `The whole Nifty 50 trades at a P/E of <b>${NIFTY.pe}</b> (index level ${F.big(NIFTY.last, 0)}, so the index's earnings per index point, its \"EPS\", are about ${F.big(NIFTY.last / NIFTY.pe, 0)}). Calling every share with a P/E above ${NIFTY.pe} "overpriced" would condemn almost every FMCG company and clear almost every bank. Sectors differ in growth, risk and efficiency, so compare within a sector.` }),
       idxBox, h('p', { class: 'faint', style: { fontSize: '.8rem' }, html: `Source: ${A(SRC.nse, 'NSE live market indices')}, close of ${AS_OF}.` })));
     host.append(notesCard());

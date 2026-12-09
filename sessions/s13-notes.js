@@ -54,7 +54,7 @@
         `<ul><li><b>P/E (trailing)</b> = P<sub>0</sub> ÷ EPS<sub>0</sub>: today's price over the earnings of the year just ended.</li>
         <li><b>Forward P/E</b> = P<sub>0</sub> ÷ EPS<sub>1</sub>: today's price over next year's expected earnings.</li></ul>
         <p>Because EPS<sub>1</sub> = EPS<sub>0</sub> × (1 + g), the forward P/E is lower than the trailing P/E for a growing company. Always compare like with like: trailing with trailing, forward with forward. The real-company data in this lab use trailing EPS (the last twelve months), so their P/Es are trailing P/Es.</p>`],
-      ['7. Why "P/E above the market\'s = expensive" fails',
+      ['7. Limits of comparing a P/E with the market P/E',
         `<p>In class: the market (Nifty) P/E was 22.8. If a firm's EPS is ₹10, the market multiple says it is worth 22.8 × 10 = ₹228. If it trades at ₹300 (a P/E of 30), it looks overvalued.</p>
         <p>But P/Es differ a lot across industries: FMCG companies trade at higher P/Es than technology companies, and technology companies at higher P/Es than banks. A P/E of 30 is low for FMCG and very high for a bank. So:</p>
         <ul><li>Compare a company with others in <b>its own industry</b>, not with the whole market.</li>

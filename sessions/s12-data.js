@@ -96,10 +96,10 @@
     const list = h('div', { class: 'list-co' }), detail = h('div'), cmp = h('div');
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real world · data as of 25 Nov 2026'),
-      h('h2', null, 'What are Indian share prices assuming?'),
+      h('h2', null, 'Indian dividend payers: assets in place and PVGO'),
       h('p', { class: 'lede', html: 'Apply the session\'s tools to nine large Indian dividend payers. For each company: the cost of equity from CAPM, how much of the share price pays for today\'s earnings (assets in place) and how much pays for future growth (PVGO), and the growth that retention × ROE delivers. Every input is editable.' })));
     host.append(h('div', { class: 'grid side' }, h('div', { class: 'card tight' }, list), detail));
-    host.append(h('div', { class: 'card' }, h('h3', null, 'How much of each price is paying for growth?'),
+    host.append(h('div', { class: 'card' }, h('h3', null, 'Share of each price attributable to growth (PVGO)'),
       h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: 'var(--s1)', height: '10px' } }), 'Assets in place: EPS₀ ÷ r'), h('span', null, h('i', { class: 'hatch', style: { background: 'var(--s2)', height: '10px' } }), 'PVGO (positive)'), h('span', null, h('i', { style: { background: 'var(--bad)', height: '10px' } }), 'Negative PVGO: assets in place are worth more than the price')),
       cmp, h('p', { class: 'muted' }, 'Each bar is the share price (100%); the number on the right is PVGO as a share of the price. Click a bar to open that company. Companies whose price is mostly PVGO (Titan, Asian Paints) are priced as growth companies; companies with negative PVGO (Coal India, ONGC) are priced for decline.')));
 
@@ -108,7 +108,7 @@
     const mk = (el, x, col) => lineChart(el, { width: 520, height: 260, aria: x.n + ' EPS and DPS', x: { min: 0, max: 11, fmt: v => YRS[Math.round(v)] || '' }, y: { min: Math.min(0, ...x.eps) - 2, max: Math.max(...x.eps) * 1.1, fmt: v => '₹' + F.n(v, 0) },
       series: [{ name: 'EPS', color: col, data: x.eps.map((v, i) => [i, v]) }, { name: 'DPS', color: 'var(--s3)', width: 3, data: x.dps.map((v, i) => [i, v]) }],
       tipFmt: (xv, vals) => `<b>${x.n}, ${YRS[xv]}</b><br>EPS ₹${F.n(x.eps[xv], 2)} · DPS ₹${F.n(x.dps[xv], 2)}<br>payout ${x.eps[xv] > 0 ? P(x.po[xv], 0) : 'n.a. (loss)'}` });
-    host.append(h('div', { class: 'card' }, h('h3', null, 'Is the dividend model the right tool? Firm A and Firm B in real life'),
+    host.append(h('div', { class: 'card' }, h('h3', null, 'When the dividend discount model applies: two Indian examples'),
       h('p', { class: 'muted', html: 'The class slide compared a firm whose dividend has nothing to do with its earnings (Firm A) with one whose dividend tracks earnings (Firm B). Here are real examples of both, per share, FY2015–FY2026 (Tata Steel adjusted for its 2022 share split).' }),
       h('div', { class: 'grid g2' }, h('div', null, h('h4', null, 'Infosys: like Firm B'), chB, h('p', { class: 'muted' }, 'EPS rises steadily and the dividend rises with it (payout 41–73%). The dividend model fits.')),
         h('div', null, h('h4', null, 'Tata Steel: like Firm A'), chA, h('p', { class: 'muted' }, 'Steel profits swing with global steel prices: losses in FY15–17 and FY24, a boom in FY22. The dividend stayed between about ₹0.8 and ₹5.3 a share throughout, sometimes more than the year\'s earnings, so it tells you little about value. The dividend model does not fit.'))),

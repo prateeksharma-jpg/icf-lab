@@ -141,7 +141,7 @@
     const list = h('div', { class: 'list-co' }), detail = h('div'), cmp = h('div');
     const top = h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real world · data as of 20–22 Nov 2026'),
-      h('h2', null, 'Hurdle rates for real companies today'),
+      h('h2', null, 'Hurdle rates for listed companies (November 2026)'),
       h('p', { class: 'lede', html: 'The same recipe as the Marriott case, applied to the Marriott family today and to Indian companies. Pick a company to see each step. Every input is editable.' }),
       h('div', { class: 'row', style: { gap: '18px' } },
         h('div', null, h('div', { class: 'muted', style: { fontSize: '.82rem' } }, 'Beta'), ICF.seg([{ v: 'reg', t: 'Regression' }, { v: 'bu', t: 'Bottom-up (industry)' }], o.beta, v => { o.beta = v; redraw(); }))));

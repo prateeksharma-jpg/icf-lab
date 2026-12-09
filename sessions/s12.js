@@ -64,7 +64,7 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 12 · Valuing equity'),
-      h('h1', null, 'What is a share worth?'),
+      h('h1', null, 'Valuing equity: the dividend discount model, growth and PVGO'),
       h('p', { class: 'lede', html: 'A share is a claim on dividends that never end. Its value is the present value of all of them, discounted at the cost of equity. This session builds that idea into a set of tools: the stable growth model, multi-stage models, growth from retention × ROE, and PVGO. Then it runs them on real Indian share prices to ask what the market is assuming.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('builder') }, 'Build a valuation →'),
@@ -72,7 +72,7 @@
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · Three inputs, one formula'),
+      h('h2', null, '1 · The constant-growth dividend discount model'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox', html: '<h4>Cash flows</h4><p class="muted">Dividends: the cash a shareholder who buys and holds actually receives. D<sub>0</sub> has just been paid; D<sub>1</sub> is the first one you will get.</p>' }),
         h('div', { class: 'statbox', html: '<h4>Growth</h4><p class="muted">How fast dividends grow: from history, from analysts, or from fundamentals (retention ratio × ROE). Growth that lasts forever must stay below R<sub>f</sub>.</p>' }),
@@ -80,7 +80,7 @@
       h('div', { class: 'formula', html: 'P<sub>0</sub> = D<sub>1</sub>/(1+r) + D<sub>2</sub>/(1+r)<sup>2</sup> + D<sub>3</sub>/(1+r)<sup>3</sup> + …  and with stable growth:  P<sub>0</sub> = D<sub>1</sub> ÷ (r − g)' })));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · Book value is not value'),
+      h('h2', null, '2 · Book value and intrinsic value'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v', style: { color: 'var(--bad)' } }, '−$64 m'), h('div', { class: 'l' }, 'Amazon\'s book equity, June 2005, while the market valued its equity at over $15 billion')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '45×'), h('div', { class: 'l' }, 'Nestlé India: share price ÷ book value per share, 25 Nov 2026. Brands are not on the balance sheet.')),
@@ -89,7 +89,7 @@
       h('p', { class: 'faint', style: { fontSize: '.8rem' }, html: 'Sources: Nestlé India price ₹1,358 and book value per share ₹30.0 from <a href="https://www.screener.in/company/NESTLEIND/consolidated/" target="_blank" rel="noopener">screener.in: NESTLEIND</a>; ONGC price ₹222 and book value per share ₹318 from <a href="https://www.screener.in/company/ONGC/consolidated/" target="_blank" rel="noopener">screener.in: ONGC</a> (both 25 Nov 2026, consolidated). Amazon figures from the class slides.' })));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '3 · The session in one picture'),
+      h('h2', null, '3 · Summary of the session'),
       h('div', { class: 'pipe' },
         ...[['1', 'One period', 'V<sub>0</sub> = (D<sub>1</sub> + P<sub>1</sub>) ÷ (1 + r)'],
         ['2', 'Forever', 'Keep expanding: the value of all future dividends'],
@@ -258,7 +258,7 @@
     buildControls();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'The DDM Builder: watch a share price being built'),
+      h('h2', null, 'DDM Builder: share value from expected dividends'),
       h('p', { class: 'lede', html: 'Pick a model, set the dividend, growth and cost of equity, and see every future dividend and what it is worth today. The class examples are one click away.' }),
       presets));
     el.append(h('div', { class: 'grid side' },
@@ -267,7 +267,7 @@
         h('div', { class: 'card' }, kpi, warn,
           h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: 'var(--s1)' } }), 'high growth'), h('span', null, h('i', { style: { background: 'var(--s4)' } }), 'transition'), h('span', null, h('i', { style: { background: 'var(--s2)' } }), 'stable stage / terminal value'), h('span', null, h('i', { style: { background: 'var(--text-3)', opacity: .35 } }), 'pale = dividend, solid = PV today')),
           chart, h('h4', null, 'Where the value comes from'), stack, formula),
-        h('div', { class: 'card' }, h('h3', null, 'How sensitive is the value?'), h('p', { class: 'muted' }, 'The value for the cost of equity and the stable growth rate one percentage point either side of your inputs.'), sens))));
+        h('div', { class: 'card' }, h('h3', null, 'Sensitivity of value to the inputs'), h('p', { class: 'muted' }, 'The value for the cost of equity and the stable growth rate one percentage point either side of your inputs.'), sens))));
     draw();
   }
 
@@ -348,7 +348,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'The growth engine: retention × ROE, and what growth is worth'),
+      h('h2', null, 'Growth from retention × ROE, and the present value of growth opportunities'),
       h('p', { class: 'lede', html: 'Kept-back earnings are added to book value, and book value earns the ROE next year. Move the sliders and watch book value, earnings and dividends build up year by year, then see how much of the share price is paying for that growth (PVGO).' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Try:'), ...PRE.map(([t, v]) => h('button', { class: 'btn small', onclick: () => { Object.assign(st, v); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' },
@@ -386,7 +386,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'The ceiling on stable growth'),
-      h('h2', null, 'How high can growth go, forever?'),
+      h('h2', null, 'The upper limit on stable growth'),
       h('p', { class: 'lede', html: 'In class we let Apple keep growing at its 2015 pace of 25.9% a year while the world economy grew 3.5%. Do that and Apple ends up bigger than the planet\'s entire GDP. Move the sliders to see how long any growth rate above the economy\'s can last. (Here each year\'s growth is applied once, so with the class figures Apple overtakes the world economy in about 31 years. The class spreadsheet applies growth more aggressively and shows year 8, but the point is the same: no company can outgrow the economy forever.)' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Try:'), ...PRE.map(([t, v]) => h('button', { class: 'btn small', onclick: () => { Object.assign(st, v); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' }, h('div', { class: 'card' }, ctl), h('div', { class: 'card' }, ch, out)));
@@ -403,7 +403,7 @@
         tipFmt: x => `<b>g = ${P(x, 1)}</b><br>value = ₹${F.n(st2.D0 * (1 + x) / (st2.r - x), 2)}` });
       out2.innerHTML = `<p class="muted">With D<sub>0</sub> = ₹${F.n(st2.D0, 2)} and r = ${P(st2.r, 1)}: at g = ${P(st2.r - 0.03, 1)} the value is ₹${F.n(st2.D0 * (1 + st2.r - 0.03) / 0.03, 2)}; at g = ${P(st2.r - 0.01, 1)} it is ₹${F.n(st2.D0 * (1 + st2.r - 0.01) / 0.01, 2)}. As g approaches r, r − g approaches zero and the value shoots up without limit. That is why g must stay well below r, and why a small change in g moves the value so much.</p>`;
     };
-    el.append(h('div', { class: 'card' }, h('h3', null, 'Why g must stay below r: the value explodes as g → r'),
+    el.append(h('div', { class: 'card' }, h('h3', null, 'Why g must be below r: value rises without limit as g approaches r'),
       h('div', { class: 'grid g2' }, slider('Dividend just paid D<sub>0</sub>', 1, 20, 0.5, st2.D0, v => '₹' + F.n(v, 1), v => { st2.D0 = v; draw2(); }), slider('Cost of equity r', 0.06, 0.18, 0.005, st2.r, v => P(v, 1), v => { st2.r = v; draw2(); })),
       ch2, out2));
     draw(); draw2();
@@ -437,7 +437,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s12-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each formula.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

@@ -67,7 +67,7 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 11 · Cost of capital'),
-      h('h1', null, 'What return must a project earn before it creates value?'),
+      h('h1', null, 'Cost of capital and divisional hurdle rates'),
       h('p', { class: 'lede', html: 'In April 1988 Dan Cohrs, Marriott\'s VP of project finance, had to answer that question for three very different businesses: hotels, restaurants and contract food services. His answer is a <b>hurdle rate</b> for each division. This lab walks through how to build one, how to get it wrong, and what it looks like for real companies today.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('hurdle') }, 'Why one rate is not enough →'),
@@ -94,13 +94,13 @@
       slider('Pre-tax cost of debt K<sub>d</sub>', 0.04, 0.16, 0.0025, st.kd, v => P(v, 1), v => { st.kd = v; draw(); }),
       slider('Tax rate', 0, 0.45, 0.01, st.t, v => P(v, 0), v => { st.t = v; draw(); }));
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · The balance-sheet blender'),
+      h('h2', null, '1 · The WACC: a weighted average of the costs of debt and equity'),
       h('p', { class: 'muted' }, 'From the class notes: ₹100 cr of assets, financed with ₹60 cr of equity at 20% and ₹40 cr of debt at 10%, tax 30%. Move the sliders.'),
       h('div', { class: 'grid g2' }, h('div', null, bs, out), ctl)));
     draw();
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · Three levels of hurdle rate'),
+      h('h2', null, '2 · Hurdle rates at the firm, division and project level'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox', html: '<h4>Firm level</h4><p class="muted">One WACC for everything. Correct <i>only</i> if every project has the same risk as the firm as a whole.</p><b>Marriott: 10.61%</b>' }),
         h('div', { class: 'statbox', html: '<h4>Division level</h4><p class="muted">One rate per line of business. Projects within a division are assumed to share its risk. <b>This is what Cohrs builds.</b></p><b>Lodging 9.31% · Restaurants 11.30% · CS 13.23%</b>' }),
@@ -108,7 +108,7 @@
       h('div', { class: 'callout', html: '<b>Hurdle rate = discount rate = opportunity cost of capital.</b> The cash flows in the numerator say what the project returns (its IRR). The rate in the denominator says how risky those cash flows are. Accept when IRR > hurdle, or equivalently when NPV at the hurdle is positive.' })));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '3 · The recipe (memorise this order)'),
+      h('h2', null, '3 · Steps in estimating a hurdle rate'),
       h('div', { class: 'pipe' },
         ...[['1', 'K_d', 'R<sub>f</sub> + default spread (traded YTM, rating, or synthetic rating from EBIT/interest)'],
         ['2', 'β_L → β_U', 'Unlever the regression beta at the leverage of the estimation period'],
@@ -188,7 +188,7 @@
   function renderHurdle(el) {
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'The central idea'),
-      h('h2', null, 'One firm-wide WACC misprices every division'),
+      h('h2', null, 'Firm-wide WACC versus divisional hurdle rates'),
       h('p', { class: 'lede', html: 'Marriott\'s firm WACC (10.61%) is a value-weighted blend of a safe business (Lodging, 9.31%) and a risky one (Contract Services, 13.23%). Use the blend everywhere and you turn down good hotel projects while approving bad catering contracts. Over time the firm drifts toward its riskiest business.' }),
       h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: 'var(--s1)' } }), 'Lodging hurdle'), h('span', null, h('i', { style: { background: 'var(--s2)' } }), 'Restaurants hurdle'), h('span', null, h('i', { style: { background: 'var(--s3)' } }), 'Contract Services hurdle'), h('span', null, h('i', { style: { background: 'var(--text)' } }), 'Firm-wide WACC (dashed)'), h('span', null, h('i', { class: 'dot', style: { background: 'var(--good)' } }), '✓ project clears its division hurdle'), h('span', null, h('i', { class: 'dot', style: { background: 'var(--bad)' } }), '✗ it does not')),
       h('div', { class: 'chart', id: 'hurdle-chart' }),
@@ -203,7 +203,7 @@
       const hr = BASE[mine.d].wacc, firm = BASE.firm.wacc, right = mine.irr > hr, firmSays = mine.irr > firm;
       verdict.innerHTML = `<div class="callout ${right === firmSays ? 'good' : 'bad'}">Division rule: <b>${right ? 'ACCEPT' : 'REJECT'}</b> (IRR ${P(mine.irr, 1)} vs ${P(hr)}). Firm-wide rule: <b>${firmSays ? 'ACCEPT' : 'REJECT'}</b> (vs ${P(firm)}). ${right === firmSays ? 'Both rules agree here.' : (firmSays ? 'The firm-wide rule accepts a project that destroys value.' : 'The firm-wide rule rejects a project that creates value.')}</div>`;
     };
-    el.append(h('div', { class: 'card' }, h('h3', null, 'Drop in your own project'),
+    el.append(h('div', { class: 'card' }, h('h3', null, 'Evaluate a project of your own'),
       h('div', { class: 'grid g2' },
         h('div', null, h('div', { class: 'ctl' }, h('label', null, 'Division'), seg([{ v: 'lod', t: 'Lodging' }, { v: 'rest', t: 'Restaurants' }, { v: 'cs', t: 'Contract Services' }], mine.d, v => { mine.d = v; upd(); })),
           slider('Project IRR', 0.075, 0.15, 0.001, mine.irr, v => P(v, 1), v => { mine.irr = v; upd(); })),
@@ -230,7 +230,7 @@
       card.append(h('div', { class: 'row' }, h('button', { class: 'btn small primary', onclick: () => act(true) }, 'Accept'), h('button', { class: 'btn small', onclick: () => act(false) }, 'Reject')), vd);
       game.append(card);
     });
-    el.append(h('div', { class: 'card' }, h('h3', null, 'You chair Marriott\'s capital committee, 1988'),
+    el.append(h('div', { class: 'card' }, h('h3', null, 'Capital allocation at Marriott, 1988'),
       h('p', { class: 'muted' }, 'Accept or reject each proposal using the right divisional hurdle (Lodging 9.31%, Restaurants 11.30%, Contract Services 13.23%). The projects are illustrative.'), game, h('div', { style: { marginTop: '10px' } }, score)));
   }
 
@@ -301,14 +301,14 @@
       { k: 't', el: slider('Tax rate', 0, 0.45, 0.005, st.t, v => P(v, 1), v => { st.t = v; draw(); }) }];
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'The WACC Machine: what does debt really do?'),
+      h('h2', null, 'WACC Machine: leverage and the cost of capital'),
       h('p', { class: 'lede' }, 'Equity gets riskier as you borrow (Hamada), debt is cheap after tax, and lenders charge more as coverage falls. Drag D/V, or click anywhere on the chart, to see which force wins.'),
       presets));
     el.append(h('div', { class: 'grid side' },
       h('div', { class: 'card' }, dvCtl, ...ctls.map(c => c.el), modeBox, opCtl, spreadCtl),
       h('div', null,
         h('div', { class: 'card' }, h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: 'var(--s1)' } }), 'Cost of equity'), h('span', null, h('i', { style: { background: 'var(--s2)' } }), 'After-tax cost of debt'), h('span', null, h('i', { style: { background: 'var(--s3)', height: '4px' } }), 'WACC')), chartEl, note),
-        h('div', { class: 'card' }, h('h3', null, 'Where does each percentage point come from?'), barsEl, h('div', { style: { marginTop: '12px' } }, stats)))));
+        h('div', { class: 'card' }, h('h3', null, 'Components of the WACC'), barsEl, h('div', { style: { marginTop: '12px' } }, stats)))));
     setMode('rating');
     el._onShow = draw;
   }
@@ -363,7 +363,7 @@
 
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'HBS case 9-289-047 · April 1988'),
-      h('h2', null, 'Marriott Corporation: rebuild Cohrs\'s hurdle rates'),
+      h('h2', null, 'Marriott Corporation: divisional costs of capital'),
       h('p', { class: 'lede', html: 'Every number below comes live from the case exhibits. The default settings reproduce the class solution exactly. Change one assumption at a time and watch which hurdle rates move, and by how much.' }),
       baseNote));
     el.append(h('div', { class: 'card' }, h('h3', null, 'From one regression beta to three divisional betas'), pipe,
@@ -385,7 +385,7 @@
       ].map(([q, a]) => h('details', { style: { margin: '8px 0' } }, h('summary', null, q), h('p', { class: 'muted', html: a })))));
 
     // Arithmetic vs geometric mini-demo
-    el.append(h('div', { class: 'card' }, h('h3', null, 'Why geometric? The ₹100 that goes nowhere'),
+    el.append(h('div', { class: 'card' }, h('h3', null, 'Why the geometric average is used'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '₹100 → ₹200 → ₹100'), h('div', { class: 'l' }, 'Year 1: +100%, Year 2: −50%')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v', style: { color: 'var(--bad)' } }, 'AM = 25%'), h('div', { class: 'l' }, '(100% − 50%) ÷ 2: says you earned 25% a year')),
@@ -431,7 +431,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s11-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each formula.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

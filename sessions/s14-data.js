@@ -20,7 +20,7 @@
   window.S14_REAL = function (host) {
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real-world inputs · as of 2 Dec 2026'),
-      h('h2', null, 'The numbers an Indian company puts into a project NPV'),
+      h('h2', null, 'Current Indian inputs: tax rate, tax depreciation and inflation'),
       h('p', { class: 'lede', html: 'Every project needs a tax rate, a depreciation rule for tax, and a discount rate that is consistent with inflation. Here are the current Indian figures, what each one means for a project, and where each comes from.' })));
 
     /* ---------- 1. tax rate ---------- */

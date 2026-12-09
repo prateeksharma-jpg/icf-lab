@@ -61,7 +61,7 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 13 · Changing payouts and relative valuation'),
-      h('h1', null, 'What is the market paying for?'),
+      h('h1', null, 'Changing payouts, PVGO and relative valuation'),
       h('p', { class: 'lede', html: 'This session finishes the dividend models and opens a second way to value a share. First, what happens when a company changes its payout ratio, and how much of its value comes from growth (PVGO). Then <b>relative valuation</b>: value a company from the multiples investors pay for similar companies, and use the <b>justified P/E</b> to see what drives a multiple: growth, risk and efficiency.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('payout') }, 'Switch a payout →'),
@@ -69,7 +69,7 @@
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · The same market, very different P/Es'),
+      h('h2', null, '1 · Differences in P/E ratios across industries'),
       h('div', { class: 'grid g3' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '34.9'), h('div', { class: 'l' }, 'Nifty FMCG index P/E')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '21.3'), h('div', { class: 'l' }, 'Nifty 50 P/E: the whole market')),
@@ -78,7 +78,7 @@
       h('p', { class: 'faint', style: { fontSize: '.8rem' }, html: 'Source: <a href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener">NSE live market indices</a>, close of 30 Nov 2026.' })));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · The session in one picture'),
+      h('h2', null, '2 · Summary of the session'),
       h('div', { class: 'pipe' },
         ...[['1', 'Payout changes', 'g<sub>t</sub> = retention<sub>t−1</sub> × ROE: growth changes a year later'],
         ['2', 'Value the share', 'PV of dividends + terminal value'],
@@ -165,7 +165,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Payout switch: when a company changes how much it pays out'),
+      h('h2', null, 'Payout switch: valuation under a change in the payout ratio'),
       h('p', { class: 'lede', html: 'A company pays out one share of its earnings for some years, then switches to a new payout ratio forever. Watch when growth and dividends change, what the share is worth, and how much of that is PVGO. Then compare with switching today.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Try:'), ...PRE.map(([t, v]) => h('button', { class: 'btn small', onclick: () => { Object.assign(st, v); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' },
@@ -252,7 +252,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Justified P/E: what P/E do the fundamentals support?'),
+      h('h2', null, 'The justified P/E and its fundamental drivers'),
       h('p', { class: 'lede', html: 'Divide the stable growth model by EPS<sub>0</sub> and you get the P/E a company <i>should</i> trade at, given its payout, growth and risk. Compare it with the P/E the market actually pays.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Try:'), ...PRE.map(([t, v]) => h('button', { class: 'btn small', onclick: () => { Object.assign(st, v); buildCtl(); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' }, h('div', { class: 'card' }, ctl),
@@ -287,7 +287,7 @@
       ['Past heavy investment: payout 60% → 70%', Object.assign({}, base, { po: 0.70 }), 'higher payout'],
       ['All four together', { rf: 0.07, beta: 1, mrp: 0.06, po: 0.70, g: 0.07 }, '']];
     const pe0 = jpe(base.po, base.g, base.rf + base.beta * base.mrp);
-    el.append(h('div', { class: 'card' }, h('h3', null, 'The thumb rule: is a P/E above its 10-year average expensive?'),
+    el.append(h('div', { class: 'card' }, h('h3', null, 'The thumb rule: comparing a P/E with its 10-year average'),
       h('p', { class: 'muted' }, 'Not necessarily. Each change below is one of the reasons from class, applied to the same company (β = 1). Every one raises the justified P/E without the share becoming expensive.'),
       h('div', { class: 'tblwrap', html: '<table class="tbl"><tr><th style="text-align:left">Situation</th><th>r</th><th>g</th><th>Payout</th><th>Justified P/E</th><th>Change</th></tr>' +
         sc.map(([n, x]) => { const r = x.rf + x.beta * x.mrp, pe = jpe(x.po, x.g, r); return `<tr><td style="text-align:left">${n}</td><td>${P(r, 1)}</td><td>${P(x.g, 1)}</td><td>${P(x.po, 0)}</td><td>${F.n(pe, 2)}×</td><td>${x === base ? '–' : '+' + P(pe / pe0 - 1, 0)}</td></tr>`; }).join('') + '</table>' }),
@@ -344,7 +344,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s13-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each formula.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

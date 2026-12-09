@@ -29,8 +29,8 @@
   window.S16_REAL = function (host) {
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real-world decisions · as of 9 Dec 2026'),
-      h('h2', null, 'Two decisions where the session\'s ideas matter right now'),
-      h('p', { class: 'lede', html: 'Your own education loan is a project whose money comes <b>first</b> and whose payments come later: a <b>borrowing</b> project, where the usual IRR rule flips. And developing a new medicine is the clearest real case of <b>investing in stages under uncertainty</b>: most drugs fail, so companies pay for each stage only after the last one succeeds. Every figure has its source below, and our own assumptions are marked.' })));
+      h('h2', null, 'Applications: an education loan and staged drug development'),
+      h('p', { class: 'lede', html: 'For the student, an education loan is a project in which the cash comes <b>first</b> and the payments come later. It is a <b>borrowing</b> project, so the IRR rule is reversed. The development of a new medicine is an example of <b>staged investment under uncertainty</b>. Most drugs fail, so each stage is funded only after the previous stage succeeds. Every figure has its source below, and our own assumptions are marked.' })));
 
     /* ---------------- 1. education loan ---------------- */
     const s = { loan: 20, rate: 0.07, years: 10, mode: 'add', alt: 0.064 };
@@ -71,7 +71,7 @@
         tipFmt: x => `<b>${P(x, 1)}</b><br>NPV ${L(npvOf(a.cf, x))}` });
     }
     host.append(h('div', { class: 'card' },
-      h('h3', null, '1 · Your MBA loan is a borrowing project'),
+      h('h3', null, '1 · An education loan as a borrowing project'),
       h('p', { class: 'muted', html: 'The two-year MBA at IIM Udaipur (2026-28 batch) costs about <b>₹22.5 lakh</b> in fees, hostel and mess. IIM Udaipur is on SBI\'s top list of institutions for its <b>Scholar Loan</b>: up to ₹50 lakh without collateral, no processing fee, and up to 15 years to repay. Repayment starts a year after the course ends. Until 31 December 2026 SBI offers IIM students a special rate of <b>7.00%</b>, a floating rate linked to the RBI repo rate, which the RBI raised to <b>6.00%</b> on 4 December 2026. Change the figures below; the chart shows the loan\'s NPV <b>rising</b> with the rate, the mark of a borrowing project.' }),
       h('div', { class: 'grid g3' },
         slider('Loan amount', 5, 30, 0.5, s.loan, v => '₹' + F.n(v, 1) + ' lakh', v => { s.loan = v; drawLoan(); }),
@@ -117,7 +117,7 @@
         marks: [{ x: d.V, label: 'value' }], tipFmt: x => `<b>value ${F.big(x)}</b><br>expected NPV ${M(reach * x / Math.pow(1 + d.r, T[4]) - ePV)}` });
     }
     host.append(h('div', { class: 'card' },
-      h('h3', null, '2 · A new medicine: investing in stages when most attempts fail'),
+      h('h3', null, '2 · Staged investment in drug development'),
       h('p', { class: 'muted', html: 'A new drug must pass three phases of clinical trials and then a regulator\'s review. A large study of about 9,700 drug programmes (2011–2020) found that only <b>52%</b> pass Phase I, <b>28.9%</b> pass Phase II, <b>57.8%</b> pass Phase III and <b>90.6%</b> of filings are approved: <b>7.9%</b> of drugs that start Phase I reach patients, after about 10.5 years. Each stage is paid for only if the previous one succeeded, just like the class oil well. Set the value of an approved drug and the discount rate.' }),
       h('div', { class: 'grid g2' },
         slider('Value of an approved drug at approval (PV of its future profits, $ million)', 50, 2000, 10, d.V, v => '$' + F.big(v) + ' m', v => { d.V = v; drawDrug(); }),

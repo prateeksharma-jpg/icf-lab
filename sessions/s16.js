@@ -88,15 +88,15 @@
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
       h('div', { class: 'kicker' }, 'Session 16 · IRR pitfalls, capital rationing and uncertainty'),
-      h('h1', null, 'When the IRR misleads, when money is short, and when the future is unknown'),
-      h('p', { class: 'lede', html: 'The IRR is popular because a rate of return is easy to talk about. This session shows the five cases where it gives the wrong answer, and why the <b>NPV</b> never does. It then asks what to do when the firm cannot fund every good project (<b>capital rationing</b> and the <b>profitability index</b>), and how to value a project whose future depends on luck (<b>expected values</b> and <b>investing in stages</b>). The class case, <b>Neogi Chemical</b>, puts the whole course together: a WACC, incremental cash flows, NPV, IRR and paybacks.' }),
+      h('h1', null, 'IRR pitfalls, capital rationing and investment under uncertainty'),
+      h('p', { class: 'lede', html: 'This session covers three topics. The first is the five situations in which the IRR rule can give a wrong decision while the <b>NPV</b> rule does not. The second is <b>capital rationing</b>: choosing projects when funds are limited, using the <b>profitability index</b> and combinations of projects. The third is valuation under uncertainty, using <b>expected values</b> and <b>staged investment</b>. The class case, <b>Neogi Chemical</b>, applies the earlier sessions together: the WACC, incremental cash flows, NPV, IRR and payback.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('pitfalls') }, 'See the IRR pitfalls →'),
         h('button', { class: 'btn', onclick: () => go('neogi') }, 'Neogi Chemical lab'),
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '1 · The class examples in four numbers'),
+      h('h2', null, '1 · Key results from the class examples'),
       h('div', { class: 'grid g2' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '3.50% and 19.54%'), h('div', { class: 'l' }, 'Slide 224: the two IRRs of a mine that must pay to clean up at the end. The NPV at 10% is +A$253 million: worth doing, whatever the IRRs say.')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '34.63 vs 28.02'), h('div', { class: 'l' }, 'Example 2 (slide 232): total NPV of A + D, found by checking combinations, against B + C, chosen by ranking on the profitability index.')),
@@ -104,7 +104,7 @@
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '₹80.07 million'), h('div', { class: 'l' }, 'Neogi Chemical: NPV of replacing the old line at a WACC of 12.93% (IRR 17.47%).')))));
 
     el.append(h('div', { class: 'card' },
-      h('h2', null, '2 · The session in one picture'),
+      h('h2', null, '2 · Summary of the session'),
       h('div', { class: 'pipe' },
         ...[['1', 'Lending or borrowing?', 'Money in first: accept if IRR &lt; r'],
         ['2', 'Several IRRs', 'Signs change more than once'],
@@ -186,7 +186,7 @@
     buildGrid();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'The NPV profile: where the IRR rule goes wrong'),
+      h('h2', null, 'The NPV profile and the pitfalls of the IRR rule'),
       h('p', { class: 'lede', html: 'The curve shows the NPV at every discount rate. Each point where it crosses zero is an IRR. Load a class example: a "borrowing" project whose NPV <b>rises</b> with the rate, a mine with <b>two</b> IRRs, and two projects of different <b>size</b>. Then type in your own cash flows.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...PF_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildGrid(); draw(); } }, t)))));
     el.append(h('div', { class: 'card' }, h('h3', null, 'Cash flows'), grid),
@@ -296,7 +296,7 @@
     buildCtl();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation · class case (₹ million)'),
-      h('h2', null, 'Neogi Chemical: should it replace the old production line?'),
+      h('h2', null, 'Neogi Chemical: replacement of a production line'),
       h('p', { class: 'lede', html: 'The new line costs ₹450 million and sells more for less labour and power. The old line can be sold today for ₹45 million, or kept and sold for ₹15 million in 10 years. The lab rebuilds the instructor\'s spreadsheet: the <b>WACC</b> from the dividend discount model, the <b>incremental cash flows</b> for 10 years, and the <b>NPV, IRR, payback and discounted payback</b>. Change an input, or switch on a common mistake to see what it costs.' })));
     el.append(h('div', { class: 'grid side' },
       h('div', null, h('div', { class: 'card' }, ctl)),
@@ -355,7 +355,7 @@
     buildGrid();
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Capital rationing: the best set of projects for a fixed budget'),
+      h('h2', null, 'Capital rationing and the profitability index'),
       h('p', { class: 'lede', html: 'Each project is worth doing on its own, but the money is limited. The lab works out each project\'s <b>NPV</b> and <b>profitability index</b>, then compares three ways to choose: going down the PI ranking, going down the IRR ranking, and checking <b>every combination</b> that the budgets allow (what linear programming does in the class spreadsheet).' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...CR_PRESETS.map(([t, f], i) => h('button', { class: 'btn small', onclick: () => { s = f(); preset = i; buildGrid(); draw(); } }, t)))));
     el.append(h('div', { class: 'card' }, h('h3', null, 'Projects and budgets'), grid, note),
@@ -412,14 +412,14 @@
     const badS = slider('Cash flow a year if the news is bad (only used below)', 0, 5, 0.5, s.bad, v => F.n(v, 1), v => { s.bad = v; draw(); });
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Investing in stages: test first, then decide'),
+      h('h2', null, 'Staged investment and expected NPV'),
       h('p', { class: 'lede', html: 'A small first investment today reveals, by the end of year 1, whether the big investment is worth making. Value each branch, weight it by its probability, and discount (slide 234). The big investment is made <b>only</b> after good news.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...UN_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildCtl(); badS.set(s.bad); draw(); } }, t)))));
     el.append(h('div', { class: 'grid side' },
       h('div', null, h('div', { class: 'card' }, h('h3', null, 'Inputs'), ctl)),
       h('div', null, h('div', { class: 'card' }, kpi, tree),
-        h('div', { class: 'card' }, h('h3', null, 'How the NPV depends on the chance of good news'), chart),
-        h('div', { class: 'card' }, h('h3', null, 'What if the firm could not stop?'), badS, cmp))));
+        h('div', { class: 'card' }, h('h3', null, 'NPV as a function of the probability of success'), chart),
+        h('div', { class: 'card' }, h('h3', null, 'Value of the option to stop'), badS, cmp))));
     draw();
   }
 
@@ -479,7 +479,7 @@
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s16-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
-    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Do you understand why, not just how?'),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each rule.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });

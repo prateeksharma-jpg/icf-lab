@@ -34,7 +34,7 @@
   window.S15_REAL = function (host) {
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real-world decisions · as of 8 Dec 2026'),
-      h('h2', null, 'Two decisions Indian households and businesses are making right now'),
+      h('h2', null, 'Applications: rooftop solar and electric scooters'),
       h('p', { class: 'lede', html: 'Should a family in Udaipur put solar panels on its roof under the government\'s PM Surya Ghar scheme? That is a <b>payback, NPV and IRR</b> question. Should a delivery rider (or a family) buy a petrol scooter or an electric one, when the two last for different numbers of years? That is an <b>equivalent annual cost</b> question. Both use today\'s prices; every figure has its source below, and our own assumptions are marked.' })));
 
     /* ---------------- 1. rooftop solar ---------------- */

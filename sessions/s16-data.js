@@ -1,6 +1,6 @@
-/* Session 16: real-world decisions. (1) An MBA education loan seen from the student's side: a "borrowing" project,
-   whose IRR is its cost and whose NPV rises with the discount rate. (2) Developing a new medicine in stages:
-   expected values with published success rates by clinical phase.
+/* Session 16: real-world decisions. An MBA education loan seen from the student's side: a "borrowing" project,
+   whose IRR is its cost and whose NPV rises with the discount rate. (Staged drug development moved to Session 17,
+   where NPV under uncertainty is taught.)
    Figures compiled from public sources on 9 Dec 2026; assumptions are flagged. Verify before any real use. */
 (function () {
   'use strict';
@@ -19,18 +19,14 @@
     repay: 'https://sbi.bank.in/web/student-platform/repayment',
     fd: 'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits',
     rbi: 'https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116',
-    pmvl: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071134',
-    bio: 'https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf',
-    bioPage: 'https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020',
-    citeline: 'https://insights.citeline.com/IV154612/Why-Are-Clinical-Development-Success-Rates-Falling/',
-    aspe: 'https://aspe.hhs.gov/reports/examination-clinical-trial-costs-barriers-drug-development'
+    pmvl: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071134'
   };
 
   window.S16_REAL = function (host) {
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real-world decisions · as of 9 Dec 2026'),
-      h('h2', null, 'Applications: an education loan and staged drug development'),
-      h('p', { class: 'lede', html: 'For the student, an education loan is a project in which the cash comes <b>first</b> and the payments come later. It is a <b>borrowing</b> project, so the IRR rule is reversed. The development of a new medicine is an example of <b>staged investment under uncertainty</b>. Most drugs fail, so each stage is funded only after the previous stage succeeds. Every figure has its source below, and our own assumptions are marked.' })));
+      h('h2', null, 'Application: an education loan as a borrowing project'),
+      h('p', { class: 'lede', html: 'For the student, an education loan is a project in which the cash comes <b>first</b> and the payments come later. It is a <b>borrowing</b> project, so the IRR rule is reversed. Every figure has its source below, and our own assumptions are marked.' })));
 
     /* ---------------- 1. education loan ---------------- */
     const s = { loan: 20, rate: 0.07, years: 10, mode: 'add', alt: 0.064 };
@@ -71,7 +67,6 @@
         tipFmt: x => `<b>${P(x, 1)}</b><br>NPV ${L(npvOf(a.cf, x))}` });
     }
     host.append(h('div', { class: 'card' },
-      h('h3', null, '1 · An education loan as a borrowing project'),
       h('p', { class: 'muted', html: 'The two-year MBA at IIM Udaipur (2026-28 batch) costs about <b>₹22.5 lakh</b> in fees, hostel and mess. IIM Udaipur is on SBI\'s top list of institutions for its <b>Scholar Loan</b>: up to ₹50 lakh without collateral, no processing fee, and up to 15 years to repay. Repayment starts a year after the course ends. Until 31 December 2026 SBI offers IIM students a special rate of <b>7.00%</b>, a floating rate linked to the RBI repo rate, which the RBI raised to <b>6.00%</b> on 4 December 2026. Change the figures below; the chart shows the loan\'s NPV <b>rising</b> with the rate, the mark of a borrowing project.' }),
       h('div', { class: 'grid g3' },
         slider('Loan amount', 5, 30, 0.5, s.loan, v => '₹' + F.n(v, 1) + ' lakh', v => { s.loan = v; drawLoan(); }),
@@ -88,46 +83,6 @@
         <li><b>Government help</b>: under ${A(SRC.pmvl, 'PM-Vidyalaxmi')} (Nov 2024), students from families earning up to ₹8 lakh a year can get a 3 percentage-point interest subsidy on loans up to ₹10 lakh during the moratorium. That would lower the IRR (the cost) of the loan; it is not included above.</li>
         <li><b>Our simplifications</b>: the whole loan is received today (in reality it is paid out term by term); interest added during the 3 years before repayment is simple interest (as in SBI's older published terms; the current pages do not say); instalments are yearly, not monthly; taxes are ignored (the 80E deduction would lower the loan's cost after tax, and tax on fixed-deposit interest would lower what savings earn). Computed by us: every instalment, IRR and NPV.</li></ul></details>` })));
     drawLoan();
-
-    /* ---------------- 2. new medicine in stages ---------------- */
-    const ST = [['Phase I', 0.520, 2.3], ['Phase II', 0.289, 3.6], ['Phase III', 0.578, 3.3], ['Approval review', 0.906, 1.3]];
-    const d = { cost: [4, 13, 20, 2], V: 500, r: 0.10 };
-    const out = h('div'), ch = h('div');
-    function drawDrug() {
-      // stage k starts at time T[k]; its cost is paid then; it succeeds with probability p_k; the value V arrives at approval
-      const T = [0]; ST.forEach((x, k) => T.push(T[k] + x[2]));
-      let reach = 1, ePV = 0, eCost = 0; const rows = [];
-      ST.forEach((x, k) => {
-        const pv = d.cost[k] / Math.pow(1 + d.r, T[k]);
-        rows.push([x[0], P(reach, 1), F.n(d.cost[k], 0), F.n(T[k], 1), F.n(reach * pv, 2)]);
-        ePV += reach * pv; eCost += reach * d.cost[k]; reach *= x[1];
-      });
-      const pvV = reach * d.V / Math.pow(1 + d.r, T[4]);
-      const npv = pvV - ePV, allIn = pvV - ST.reduce((a, x, k) => a + d.cost[k] / Math.pow(1 + d.r, T[k]), 0);
-      const beV = ePV / reach * Math.pow(1 + d.r, T[4]);
-      out.innerHTML = '<div class="tblwrap"><table class="tbl"><tr><th style="text-align:left">Stage</th><th>Chance of reaching it</th><th>Cost of the stage ($ million)</th><th>Starts in year</th><th>Expected PV of the cost</th></tr>' + rows.map(r => '<tr>' + r.map((c, i) => `<td${i ? '' : ' style="text-align:left"'}>${c}</td>`).join('') + '</tr>').join('') +
-        `<tr class="hl"><td style="text-align:left">Approved</td><td>${P(reach, 1)}</td><td colspan="2">value ${F.n(d.V, 0)} in year ${F.n(T[4], 1)}</td><td>${F.n(pvV, 2)}</td></tr></table></div>` +
-        `<div class="statrow"><div class="statbox stat"><div class="v" style="color:${npv < 0 ? 'var(--bad)' : 'var(--good)'}">${M(npv)}</div><div class="l">expected NPV, paying for each stage only after success ($ million)</div></div>
-          <div class="statbox stat"><div class="v" style="color:${allIn < 0 ? 'var(--bad)' : 'var(--good)'}">${M(allIn)}</div><div class="l">expected NPV if every stage had to be paid for whatever happens</div></div>
-          <div class="statbox stat"><div class="v">${F.big(beV, 0)}</div><div class="l">value at approval needed to break even ($ million)</div></div></div>
-          <div class="callout">Only ${P(reach, 1)} of drugs that start Phase I are approved. Staging means ${P(1 - ST[0][1], 0)} of projects stop after the first, cheapest stage. Expected spending on a drug that starts Phase I is $${F.n(eCost, 1)} million, against $${F.n(d.cost.reduce((a, b) => a + b, 0), 0)} million if every stage were paid for. Every approved drug also has to pay for the failures: expected spending ÷ chance of approval = $${F.big(eCost / reach, 0)} million per approved drug, before any cost of time. Real estimates are far higher, often over $1 billion, because a programme runs several studies per phase and spends on research before Phase I.</div>`;
-      const pts = []; for (let i = 0; i <= 50; i++) { const V = 2000 * i / 50; pts.push([V, reach * V / Math.pow(1 + d.r, T[4]) - ePV]); }
-      lineChart(ch, { width: 900, height: 240, aria: 'Expected NPV against the value at approval', x: { min: 0, max: 2000, fmt: v => F.big(v), label: 'Value of the drug at approval ($ million)' }, y: { min: Math.min(...pts.map(p => p[1])) * 1.1, max: Math.max(...pts.map(p => p[1])) * 1.1, fmt: v => M(v, 0) },
-        series: [{ name: 'NPV', color: 'var(--s1)', width: 3, data: pts }, { name: '', label: false, color: 'var(--text-3)', width: 1, dash: '3 3', data: [[0, 0], [2000, 0]] }],
-        marks: [{ x: d.V, label: 'value' }], tipFmt: x => `<b>value ${F.big(x)}</b><br>expected NPV ${M(reach * x / Math.pow(1 + d.r, T[4]) - ePV)}` });
-    }
-    host.append(h('div', { class: 'card' },
-      h('h3', null, '2 · Staged investment in drug development'),
-      h('p', { class: 'muted', html: 'A new drug must pass three phases of clinical trials and then a regulator\'s review. A large study of about 9,700 drug programmes (2011–2020) found that only <b>52%</b> pass Phase I, <b>28.9%</b> pass Phase II, <b>57.8%</b> pass Phase III and <b>90.6%</b> of filings are approved: <b>7.9%</b> of drugs that start Phase I reach patients, after about 10.5 years. Each stage is paid for only if the previous one succeeded, just like the class oil well. Set the value of an approved drug and the discount rate.' }),
-      h('div', { class: 'grid g2' },
-        slider('Value of an approved drug at approval (PV of its future profits, $ million)', 50, 2000, 10, d.V, v => '$' + F.big(v) + ' m', v => { d.V = v; drawDrug(); }),
-        slider('Discount rate', 0.06, 0.16, 0.005, d.r, v => P(v, 1), v => { d.r = v; drawDrug(); })),
-      out, ch,
-      h('div', { html: `<details class="srcbox"><summary>Sources, method and caveats</summary><ul class="muted">
-        <li><b>Success rates and times</b>: ${A(SRC.bio, 'BIO, Informa Pharma Intelligence and QLS, Clinical Development Success Rates 2011–2020')} (Feb 2021; ${A(SRC.bioPage, 'summary page')}): 12,728 phase transitions in 9,704 programmes. Phase I → II 52.0%, II → III 28.9%, III → filing 57.8%, filing → approval 90.6%; 7.9% overall. Average time: Phase I 2.3 years, Phase II 3.6, Phase III 3.3, review 1.3. A ${A(SRC.citeline, 'newer Citeline analysis (May 2024)')} puts the overall rate for 2023 lower, at 6.7%.</li>
-        <li><b>Costs</b>: ${A(SRC.aspe, 'a 2014 study for the US Department of Health and Human Services')}: on average about $4 million for one Phase I study, $13 million for Phase II and $20 million for Phase III in the US (ranges $1.4–6.6m, $7–19.6m and $11.5–52.9m), plus about $2 million to file. A real programme often runs several studies per phase, and research before Phase I costs more, so real spending per drug is much higher. These are rough teaching inputs.</li>
-        <li><b>Our assumptions</b>: each stage is paid for when it starts; the value at approval (the present value then of the drug's future profits) is a slider, because it differs hugely between drugs. Computed by us: all expected values, NPVs and the break-even value.</li></ul></details>` })));
-    drawDrug();
 
     host.append(h('p', { class: 'callout warn' }, 'These figures were gathered from public sources on 9 Dec 2026. They are approximate, some are our own assumptions (marked), and none of this is financial advice.'));
   };

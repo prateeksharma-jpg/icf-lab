@@ -6,7 +6,7 @@
   const T = (head, rows) => '<div class="tblwrap"><table class="tbl"><tr>' + head.map(x => `<th>${x}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table></div>';
 
   N.start = {
-    title: 'Session 16 notes: IRR pitfalls, capital rationing, uncertainty and the Neogi case',
+    title: 'Session 16 notes: IRR pitfalls, capital rationing and the Neogi case',
     sections: [
       ['1. The IRR rule and its five pitfalls',
         `<p>Session 15 introduced the <b>internal rate of return (IRR)</b>: the discount rate at which a project's NPV is exactly zero. The usual rule is <b>accept if IRR &gt; r</b>, where r is the cost of capital (slide 222). For a project that costs money today and brings money in later, this rule gives the same answer as "accept if NPV &gt; 0".</p>
@@ -45,11 +45,7 @@
         <p>(The slide rounds the NPVs to 21, 16, 12 and 13; the class spreadsheet gives the exact figures. D's PI uses the present value of its investment: 13.22 ÷ (40 ÷ 1.1) = 0.36; the slide shows 0.4.)</p>
         <p>Ranking by PI picks B and C first (they use the whole 10 today). D then needs 40 in year 1, but B and C bring in only 5 + 5 = 10, and the year-1 budget adds 10: not enough (the notes write this as +10 − 40 = −30). B + C gives <b>28.02</b>. Trying the combinations instead (the class "hit and trial") finds <b>A + D</b>: A brings in 30 in year 1, which with the year-1 budget of 10 pays for D. Total NPV = 21.40 + 13.22 = <b>34.63</b>.</p>
         <p>Slide 233: the PI ranking can fail when (1) money is limited in more than one year, (2) projects depend on each other or exclude each other, or (3) projects cannot be split, so money is left over. Then the firm should compare whole combinations. With many projects this is done by <b>linear (integer) programming</b>, as in the class spreadsheet: choose a yes (1) or no (0) for each project to maximise total NPV subject to each year's budget.</p>`],
-      ['8. NPV under uncertainty: investing in stages',
-        `<p><b>Slide 234 (the oil well).</b> An oil company can buy drilling rights for 10 million and drill a test well for 1 million, both today. There is a 40% chance of finding oil. If it finds oil, it spends 20 million at the end of year 1 to develop the field, which then produces 9 million a year for ever from year 2. If there is no oil, it stops. r = 15%.</p>
-        <div class="formula">Value at year 1 if oil is found = −20 + 9 ÷ 0.15 = 40<br>NPV today = −11 + 0.4 × 40 ÷ 1.15 = −11 + 13.91 = <b>2.91 million</b></div>
-        <p>Two points. First, use <b>expected values</b>: weight each outcome by its probability. Second, the company spends the 20 million <b>only if</b> the test finds oil. Spending in stages, after learning something, is what makes the project worth doing (Case 5 in Concept application practice compares this with committing everything today).</p>`],
-      ['9. Putting it together: the Neogi Chemical case',
+      ['8. Putting it together: the Neogi Chemical case',
         `<p>Neogi Chemical must decide whether to replace an old production line with a new one (₹ million). The class works through every step of Sessions 11 to 16:</p>
         <ol><li><b>Cost of capital.</b> There is no beta, so the cost of equity comes from the dividend discount model: K<sub>e</sub> = D<sub>1</sub> ÷ P<sub>0</sub> + g = 17.2 × 1.075 ÷ 200 + 7.5% = <b>16.745%</b>. After-tax cost of debt = 15% × (1 − 0.35) = 9.75%. Market weights: debt 7,200, equity 30 million shares × ₹200 = 6,000, so 6/11 and 5/11. <b>WACC = 12.93%</b>.</li>
         <li><b>Incremental cash flows</b>: new minus old, ignoring book depreciation and allocated overheads; extra depreciation for tax (written-down value at 25%); the old plant sold today with tax on the gain; the old plant's resale in year 10 given up; the new plant sold in year 10 with tax on the gain; working capital put in today and released in year 10.</li>
@@ -116,18 +112,6 @@
         <p>The callouts compare three ways to choose: going down the PI ranking, going down the IRR ranking, and the best combination. Load Example 2 to see the PI ranking miss A + D.</p>`],
       ['Why the PI works with one budget',
         `<p>If money is limited only today and projects could be split into small pieces, spending each rupee where the NPV per rupee is highest would always be best. That is exactly the PI ranking. It goes wrong when projects come in whole pieces (money is left over), when there is a limit in more than one year, or when projects depend on each other.</p>`]
-    ]
-  };
-
-  N.uncertainty = {
-    title: 'Notes: NPV under uncertainty',
-    sections: [
-      ['How to read the simulation',
-        `<p>The tree has two stages. Today the firm makes a first, small investment (the test well, the trial café). By the end of year 1 it learns whether the news is good. If it is, it makes the big investment, which then pays a cash flow every year for ever from year 2. If not, it stops and spends nothing more.</p>
-        <div class="formula">Value at year 1 if the news is good = −(big investment) + cash flow ÷ r<br>NPV today = −(first investment) + p × (value at year 1) ÷ (1 + r)</div>
-        <p>The chart shows the NPV for every probability from 0% to 100%. Where the line crosses zero is the <b>break-even probability</b>: the lowest chance of good news at which the first investment is worth making.</p>`],
-      ['Why investing in stages adds value',
-        `<p>If the firm had to commit the big investment today, it would spend it in the bad case too. Staging lets it spend the big amount only after good news. In the bad branch the loss is limited to the first, small investment. That is why oil companies drill a test well, drug makers run trials in stages, and chains open one outlet before twenty.</p>`]
     ]
   };
 

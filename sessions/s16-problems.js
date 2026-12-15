@@ -1,4 +1,4 @@
-/* Session 16: IRR pitfalls, profitability index and capital rationing, NPV under uncertainty.
+/* Session 16: IRR pitfalls, profitability index and capital rationing.
    Five real-world cases (2 medium, then 3 hard). Every number in a solution is computed from the case data.
    Calculator-friendly: uneven cash flows run for at most three years; IRRs are given; a perpetuity appears only
    where the class formula C ÷ r does the work in one step. */
@@ -173,38 +173,42 @@
     takeaway: (d, r) => `When money is short in more than one year, no single ranking is safe. Ranking by PI gave ${R2(r.totPI, 2)} crore and ranking by IRR ${R2(r.totIRR, 2)} crore, but the best mix gives ${R2(r.best, 2)} crore. With several budget limits, check the combinations (or let a spreadsheet's linear programming do it, as in the class file) and pick the one with the highest total NPV.`
   });
 
-  /* ---------------- Case 5 (Hard): staged investment under uncertainty ---------------- */
+  const sg = x => x < 0 ? '−' + (-x) : String(x);
+  /* ---------------- Case 5 (Hard): mutually exclusive projects of different size, a rate for each year ---------------- */
   problems.push({
-    id: 's16-P5', code: 'Case 5', level: 'Hard',
-    title: 'Test one café first, or open twenty at once?',
-    covers: 'NPV under uncertainty with expected values · a later investment made only after good news · value at year 1 with a perpetuity · break-even probability · comparing with committing everything today',
-    data: { pilot: 6, p: 0.4, roll: 50, cf: 10, weak: 1, r: 0.12 },
-    story: d => `<p><b>Konkan Café Co.</b>, a coffee chain in Goa, wants to expand into Pune with 20 cafés. Nobody knows yet whether Pune will like its coffee. Its analysts think there is a <b>${P(d.p, 0)}</b> chance that demand will be <b>strong</b> and a ${P(1 - d.p, 0)} chance that it will be <b>weak</b>. The discount rate is <b>${P(d.r, 0)}</b>. All amounts are in ₹ crore.</p>
-      <ul><li><b>Plan 1, test first.</b> Open one trial café today for <b>₹${d.pilot} crore</b>. By the end of year 1 the company will know whether demand is strong. If it is, it will then spend <b>₹${d.roll} crore</b> (at t=1) to open the 20 cafés. These will earn <b>₹${d.cf} crore a year for ever</b>, starting in year 2. If demand is weak, it will close the trial café and spend nothing more. Ignore the trial café's own profits and any money from closing it.</li>
-      <li><b>Plan 2, no test.</b> Open the 20 cafés today for ₹${d.roll} crore. They will earn ₹${d.cf} crore a year for ever from year 1 if demand is strong, but only ₹${d.weak} crore a year for ever if it is weak. The cafés cannot be closed or sold later.</li></ul>`,
+    id: 's16-P5b', code: 'Case 5', level: 'Hard',
+    title: 'Mutually exclusive plans of different size with a discount rate for each year',
+    covers: 'Mutually exclusive projects of different size (slide 226) · a different discount rate for each year (slide 227) · the NPV of the extra investment · when the two NPV profiles cross (slide 229)',
+    data: { S: [-40, 30, 20], L: [-100, 60, 65], r1: 0.08, r2: 0.09, irrS: 0.1754, irrL: 0.1602, irrE: 0.1514 },
+    story: d => `<p><b>Chilika Ferries</b> has a licence for one jetty on Chilika Lake in Odisha. It can run one of two tourist boat services from it, not both. All amounts are in ₹ lakh.</p>
+      ${tbl(['Plan', 'Today (t=0)', 't=1', 't=2', 'IRR (given)'], [['Small: two boats', sg(d.S[0]), '+' + d.S[1], '+' + d.S[2], P(d.irrS)], ['Large: five boats and a café', sg(d.L[0]), '+' + d.L[1], '+' + d.L[2], P(d.irrL)]])}
+      <p>After year 2 the licence ends and neither plan has any value. The right discount rate is <b>${P(d.r1, 0)}</b> for a cash flow one year away. It is <b>${P(d.r2, 0)} a year</b> for a cash flow two years away. So a cash flow at t=2 is divided by ${F.n(1 + d.r2, 2)}<sup>2</sup>.</p>
+      <p>The board usually chooses the plan with the higher IRR. The IRR of the extra investment (Large minus Small) is ${P(d.irrE)}, also given.</p>`,
     solve(d) {
-      const v1 = -d.roll + d.cf / d.r;
-      const npv1 = -d.pilot + d.p * v1 / (1 + d.r);
-      const pStar = d.pilot * (1 + d.r) / v1;
-      const npv2 = -d.roll + (d.p * d.cf + (1 - d.p) * d.weak) / d.r;
-      return { v1, npv1, pStar, npv2, pv1: d.p * v1 / (1 + d.r) };
+      const f = c => c[0] + c[1] / (1 + d.r1) + c[2] / Math.pow(1 + d.r2, 2);
+      const E = d.L.map((c, i) => c - d.S[i]);
+      const r2star = Math.sqrt(E[2] / (-E[0] - E[1] / (1 + d.r1))) - 1;
+      return { nS: f(d.S), nL: f(d.L), nE: f(E), E, r2star };
     },
     parts: [
-      { key: 'v1', label: '(a) Plan 1, strong demand: the value at t=1 of opening the 20 cafés, after paying the ₹50 crore', unit: '₹ crore' },
-      { key: 'npv1', label: '(b) The NPV today of Plan 1', unit: '₹ crore' },
-      { key: 'pStar', label: '(c) The chance of strong demand at which the NPV of Plan 1 is exactly zero', unit: '%', tol: 0.0005 },
-      { key: 'npv2', label: '(d) The NPV today of Plan 2', unit: '₹ crore' }],
-    hints: ['Draw the tree. Today: −6. End of year 1: with probability 0.4, spend 50 and get 10 a year for ever from year 2; otherwise nothing.',
-      'A perpetuity of 10 a year starting in year 2 is worth 10 ÷ 0.12 at the end of year 1, as in the class oil example.',
-      'Plan 1 NPV = −6 + 0.4 × (value at year 1) ÷ 1.12. For (c), set this equal to zero and solve for the probability.',
-      'Plan 2: the expected yearly cash flow is 0.4 × 10 + 0.6 × 1, for ever from year 1.'],
+      { key: 'nS', label: '(a) NPV of the small plan', unit: '₹ lakh' },
+      { key: 'nL', label: '(b) NPV of the large plan', unit: '₹ lakh' },
+      { key: 'nE', label: '(c) NPV of the extra investment (Large minus Small, year by year)', unit: '₹ lakh', tol: 0.015 },
+      { key: 'r2star', label: '(d) Keep the one-year rate at 8%. At what two-year rate (a year) would the two plans have the same NPV?', unit: '%', tol: 0.0005 }],
+    hints: ['Discount each year\'s cash flow at that year\'s own rate: t=1 at 1.08, t=2 at 1.09<sup>2</sup>.',
+      'The extra investment is Large − Small in each year: −60, +30, +45.',
+      'The two plans have the same NPV when the NPV of the extra investment is zero: −60 + 30 ÷ 1.08 + 45 ÷ (1 + r<sub>2</sub>)<sup>2</sup> = 0.',
+      'Solve for (1 + r<sub>2</sub>)<sup>2</sup>, then take the square root.'],
     steps: (d, r) => [
-      { t: 'Plan 1 at the end of year 1, if demand is strong', html: `<div class="formula">Value at t=1 = −${d.roll} + ${d.cf} ÷ ${d.r} = −${d.roll} + ${F.n(d.cf / d.r, 4)} = <b>${R2(r.v1, 2)} crore</b></div>If demand is weak, the company stops. That branch is worth 0 at t=1, not a loss.` },
-      { t: 'Plan 1 today: expected value, discounted', html: `<div class="formula">NPV = −${d.pilot} + [${d.p} × ${F.n(r.v1, 4)} + ${F.n(1 - d.p, 1)} × 0] ÷ 1.12 = −${d.pilot} + ${F.n(r.pv1, 4)} = <b>${R2(r.npv1, 2)} crore</b></div>This is the class method for the oil well (slide 234): −11 + 0.4 × (−20 + 9 ÷ 0.15) ÷ 1.15 = 2.91.` },
-      { t: 'Break-even chance of strong demand', html: `<div class="formula">−${d.pilot} + p × ${F.n(r.v1, 4)} ÷ 1.12 = 0 &nbsp;⇒&nbsp; p = ${d.pilot} × 1.12 ÷ ${F.n(r.v1, 4)} = <b>${P(r.pStar)}</b></div>As long as the chance of strong demand is above about ${P(r.pStar, 0)}, testing first is worth its ₹${d.pilot} crore.` },
-      { t: 'Plan 2: committing everything today', html: `<div class="formula">Expected cash flow a year = ${d.p} × ${d.cf} + ${F.n(1 - d.p, 1)} × ${d.weak} = ${F.n(d.p * d.cf + (1 - d.p) * d.weak, 1)}<br>NPV = −${d.roll} + ${F.n(d.p * d.cf + (1 - d.p) * d.weak, 1)} ÷ ${d.r} = −${d.roll} + ${F.n((d.p * d.cf + (1 - d.p) * d.weak) / d.r, 4)} = <b>${R2(r.npv2, 2)} crore</b></div>` },
-      { t: 'Decision', html: `Test first (Plan 1): NPV ${R2(r.npv1, 2)} crore against ${R2(r.npv2, 2)} crore. Plan 2 spends ₹${d.roll} crore before the company knows the answer, and in the weak case that money is stuck in cafés that earn little. Plan 1 spends only ₹${d.pilot} crore to find out, and puts in the ₹${d.roll} crore only after good news.` }],
-    takeaway: (d, r) => `Under uncertainty, value each branch, weight it by its probability, and discount. Investing in stages pays because the big spending happens only after good news: a ₹${d.pilot} crore test turns a project worth ${R2(r.npv2, 2)} crore into one worth ${R2(r.npv1, 2)} crore. Companies test a new product in one city, drill a test well, or run a trial before the big launch for this reason.`
+      { t: 'NPV of each plan with a rate for each year', html: `<div class="formula">Small: ${sg(d.S[0])} + ${d.S[1]} ÷ ${F.n(1 + d.r1, 2)} + ${d.S[2]} ÷ ${F.n(1 + d.r2, 2)}<sup>2</sup> = ${sg(d.S[0])} + ${F.n(d.S[1] / (1 + d.r1), 4)} + ${F.n(d.S[2] / Math.pow(1 + d.r2, 2), 4)} = <b>${R2(r.nS)} lakh</b><br>
+        Large: ${sg(d.L[0])} + ${d.L[1]} ÷ ${F.n(1 + d.r1, 2)} + ${d.L[2]} ÷ ${F.n(1 + d.r2, 2)}<sup>2</sup> = ${sg(d.L[0])} + ${F.n(d.L[1] / (1 + d.r1), 4)} + ${F.n(d.L[2] / Math.pow(1 + d.r2, 2), 4)} = <b>${R2(r.nL)} lakh</b></div>
+        With a different rate for each year there is no single rate for an IRR to beat (slide 227). The NPV uses each year's own rate.` },
+      { t: 'The extra investment', html: `<div class="formula">Large − Small: ${sg(r.E[0])}, +${r.E[1]}, +${r.E[2]}<br>NPV = ${sg(r.E[0])} + ${r.E[1]} ÷ ${F.n(1 + d.r1, 2)} + ${r.E[2]} ÷ ${F.n(1 + d.r2, 2)}<sup>2</sup> = <b>${R2(r.nE)} lakh</b></div>
+        This equals ${F.n(r.nL, 2)} − ${F.n(r.nS, 2)}: the extra ₹${-r.E[0]} lakh in the large plan is itself worth investing. Its IRR (${P(d.irrE)}) is above both rates.` },
+      { t: 'Decision', html: `Choose the <b>large plan</b>. The board's habit would pick the small plan (IRR ${P(d.irrS)} against ${P(d.irrL)}) and give up ${R2(r.nE)} lakh of value. The small plan earns a higher rate on a much smaller amount (slide 226).` },
+      { t: 'The two-year rate at which the NPVs are equal', html: `<div class="formula">−${-r.E[0]} + ${r.E[1]} ÷ ${F.n(1 + d.r1, 2)} + ${r.E[2]} ÷ (1 + r<sub>2</sub>)<sup>2</sup> = 0<br>(1 + r<sub>2</sub>)<sup>2</sup> = ${r.E[2]} ÷ (${-r.E[0]} − ${F.n(r.E[1] / (1 + d.r1), 4)}) = ${F.n(r.E[2] / (-r.E[0] - r.E[1] / (1 + d.r1)), 5)}<br>r<sub>2</sub> = <b>${P(r.r2star)}</b></div>
+        Only if money two years away cost about ${P(r.r2star, 0)} a year would the small plan be as good. With one rate for both years the profiles would cross at ${P(d.irrE)}, the IRR of the extra investment. With the one-year rate fixed at 8%, the two-year rate must reach ${P(r.r2star)}. This is the idea of slide 229: the NPV profiles cross, and which project is better depends on the discount rates, not on which IRR is higher.` }],
+    takeaway: (d, r) => `When projects exclude each other, compare their NPVs, or look at the NPV of the extra investment. A higher IRR on a smaller project can be worth less in rupees: here choosing on IRR would cost ${R2(r.nE)} lakh. With a different rate for each year, the IRR has no single hurdle to beat, but the NPV still works.`
   });
 
   window.S16_PROBLEMS = problems;

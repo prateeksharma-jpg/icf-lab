@@ -1,4 +1,5 @@
-/* Session 16: IRR pitfalls, the Neogi Chemical case, profitability index and capital rationing, NPV under uncertainty. UI module. */
+/* Session 16: IRR pitfalls, the Neogi Chemical case, profitability index and capital rationing. UI module.
+   NPV under uncertainty (slide 234) was taught in Session 17 and lives in s17.js; old #s16/uncertainty links redirect there. */
 (function () {
   'use strict';
   const { $, $$, h, F, Fin, Store, lineChart, problem, mcq, slider, seg, parseNum } = ICF;
@@ -34,12 +35,12 @@
     { id: 'pitfalls', t: 'IRR pitfalls' },
     { id: 'neogi', t: 'Neogi Chemical lab' },
     { id: 'rationing', t: 'Capital rationing & PI' },
-    { id: 'uncertainty', t: 'NPV under uncertainty' },
     { id: 'real', t: 'Real-world decisions' },
     { id: 'concepts', t: 'Concept checks' },
     { id: 'cases', t: 'Concept application practice' }];
 
   function mount(root, tabbar, want) {
+    if (want === 'uncertainty') { setTimeout(() => { location.hash = '#s17/uncertainty'; }, 0); want = 'start'; }
     TABS.forEach(tb => {
       tabbar.append(h('button', { class: 'tab', 'data-tab': tb.id, onclick: () => go(tb.id) }, tb.t));
       root.append(h('section', { class: 'panel', id: 'panel-' + tb.id }));
@@ -48,7 +49,6 @@
     renderPitfalls($('#panel-pitfalls'));
     renderNeogi($('#panel-neogi'));
     renderRationing($('#panel-rationing'));
-    renderUncertainty($('#panel-uncertainty'));
     renderReal($('#panel-real'));
     renderConcepts($('#panel-concepts'));
     renderCases($('#panel-cases'));
@@ -87,9 +87,9 @@
   /* =========================================================== START */
   function renderStart(el) {
     el.append(h('div', { class: 'card hero' },
-      h('div', { class: 'kicker' }, 'Session 16 · IRR pitfalls, capital rationing and uncertainty'),
-      h('h1', null, 'IRR pitfalls, capital rationing and investment under uncertainty'),
-      h('p', { class: 'lede', html: 'This session covers three topics. The first is the five situations in which the IRR rule can give a wrong decision while the <b>NPV</b> rule does not. The second is <b>capital rationing</b>: choosing projects when funds are limited, using the <b>profitability index</b> and combinations of projects. The third is valuation under uncertainty, using <b>expected values</b> and <b>staged investment</b>. The class case, <b>Neogi Chemical</b>, applies the earlier sessions together: the WACC, incremental cash flows, NPV, IRR and payback.' }),
+      h('div', { class: 'kicker' }, 'Session 16 · IRR pitfalls and capital rationing'),
+      h('h1', null, 'IRR pitfalls, capital rationing and the profitability index'),
+      h('p', { class: 'lede', html: 'This session covers two topics. The first is the five situations in which the IRR rule can give a wrong decision while the <b>NPV</b> rule does not. The second is <b>capital rationing</b>: choosing projects when funds are limited, using the <b>profitability index</b> and combinations of projects. The class case, <b>Neogi Chemical</b>, applies the earlier sessions together: the WACC, incremental cash flows, NPV, IRR and payback.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
         h('button', { class: 'btn primary', onclick: () => go('pitfalls') }, 'See the IRR pitfalls →'),
         h('button', { class: 'btn', onclick: () => go('neogi') }, 'Neogi Chemical lab'),
@@ -100,7 +100,7 @@
       h('div', { class: 'grid g2' },
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '3.50% and 19.54%'), h('div', { class: 'l' }, 'Slide 224: the two IRRs of a mine that must pay to clean up at the end. The NPV at 10% is +A$253 million: worth doing, whatever the IRRs say.')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '34.63 vs 28.02'), h('div', { class: 'l' }, 'Example 2 (slide 232): total NPV of A + D, found by checking combinations, against B + C, chosen by ranking on the profitability index.')),
-        h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '2.91 million'), h('div', { class: 'l' }, 'Slide 234: NPV of an oil test well with a 40% chance of finding oil, developed only if oil is found.')),
+        h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '15.6%'), h('div', { class: 'l' }, 'Slide 229: the rate at which the NPV profiles of projects F and G cross. Below it G has the higher NPV, although F has the higher IRR (33.3%).')),
         h('div', { class: 'statbox stat' }, h('div', { class: 'v' }, '₹80.07 million'), h('div', { class: 'l' }, 'Neogi Chemical: NPV of replacing the old line at a WACC of 12.93% (IRR 17.47%).')))));
 
     el.append(h('div', { class: 'card' },
@@ -112,8 +112,7 @@
         ['4', 'Rates by year', 'No single rate to beat'],
         ['5', 'Reinvestment', 'NPV assumes r, IRR assumes the IRR'],
         ['6', 'Profitability index', 'NPV per rupee of a scarce budget'],
-        ['7', 'When PI fails', 'Check combinations'],
-        ['8', 'Uncertainty', 'Expected values; invest in stages']].map(([n, a, b]) => h('div', { class: 'pnode' }, h('div', { class: 'n' }, 'Step ' + n), h('div', { class: 'v' }, a), h('div', { class: 'd', html: b }))))));
+        ['7', 'When PI fails', 'Check combinations']].map(([n, a, b]) => h('div', { class: 'pnode' }, h('div', { class: 'n' }, 'Step ' + n), h('div', { class: 'v' }, a), h('div', { class: 'd', html: b }))))));
   }
 
   /* =========================================================== IRR PITFALLS */
@@ -364,65 +363,6 @@
     draw();
   }
 
-  /* =========================================================== UNCERTAINTY */
-  const UN_PRESETS = [
-    ['Oil well (class, slide 234)', () => ({ c0: 11, p: 0.40, c1: 20, cf: 9, bad: 0, r: 0.15, unit: 'million', lab: ['Rights and test well today', 'Chance of finding oil', 'Development cost at year 1, only if oil is found', 'Oil cash flow a year, for ever from year 2', 'Cash flow a year if there is no oil'] })],
-    ['A test market for a new snack', () => ({ c0: 3, p: 0.30, c1: 25, cf: 6, bad: 0.5, r: 0.12, unit: '₹ crore', lab: ['Test launch in one city today', 'Chance that the snack sells well', 'Nationwide launch at year 1, only if it sells well', 'Cash flow a year if it sells well, for ever from year 2', 'Cash flow a year if it sells badly'] })]];
-
-  function renderUncertainty(el) {
-    let s = UN_PRESETS[0][1]();
-    const ctl = h('div'), kpi = h('div'), tree = h('div'), chart = h('div'), cmp = h('div');
-    function buildCtl() {
-      ctl.innerHTML = '';
-      ctl.append(
-        slider(s.lab[0], 0, Math.max(30, s.c0 * 2), 0.5, s.c0, v => F.n(v, 1), v => { s.c0 = v; draw(); }),
-        slider(s.lab[1], 0, 1, 0.01, s.p, v => P(v, 0), v => { s.p = v; draw(); }),
-        slider(s.lab[2], 0, Math.max(80, s.c1 * 2), 1, s.c1, v => F.n(v, 0), v => { s.c1 = v; draw(); }),
-        slider(s.lab[3], 0, Math.max(20, s.cf * 2), 0.5, s.cf, v => F.n(v, 1), v => { s.cf = v; draw(); }),
-        slider('Discount rate r', 0.05, 0.25, 0.005, s.r, v => P(v, 1), v => { s.r = v; draw(); }));
-    }
-    function draw() {
-      const v1 = -s.c1 + s.cf / s.r, go = v1 > 0, v1u = Math.max(v1, 0);
-      const npv = -s.c0 + s.p * v1u / (1 + s.r);
-      const pStar = v1 > 0 ? s.c0 * (1 + s.r) / v1 : NaN;
-      const commit = -s.c0 + (-s.c1 + (s.p * s.cf + (1 - s.p) * s.bad) / s.r) / (1 + s.r);
-      kpi.innerHTML = `<div class="statrow">
-        <div class="statbox stat"><div class="v">${fm(v1, 2)}</div><div class="l">value at year 1 if the news is good: −${F.n(s.c1, 0)} + ${F.n(s.cf, 1)} ÷ ${F.n(s.r, 3)}</div></div>
-        <div class="statbox stat"><div class="v" style="color:${npv < 0 ? 'var(--bad)' : 'var(--good)'}">${fm(npv, 2)}</div><div class="l">NPV today (${s.unit})</div></div>
-        <div class="statbox stat"><div class="v">${isFinite(pStar) ? (pStar > 1 ? 'over 100%' : P(pStar, 1)) : '–'}</div><div class="l">break-even probability</div></div></div>` +
-        `<div class="formula">NPV = −${F.n(s.c0, 1)} + ${F.n(s.p, 2)} × ${fm(v1u, 2)} ÷ ${F.n(1 + s.r, 3)} = <b>${fm(npv, 2)}</b></div>` +
-        (!go ? '<div class="callout bad">Even with good news the big investment is not worth making (its value at year 1 is negative), so the firm would never make it, and the first investment is simply lost.</div>' : '');
-      const W = 680, H = 210;
-      tree.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Decision tree" style="width:100%;height:auto">
-        <rect x="10" y="80" width="150" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--border-strong)"/><text x="85" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Today</text><text x="85" y="120" text-anchor="middle" font-size="12" fill="var(--text-2)">spend ${F.n(s.c0, 1)}</text>
-        <line x1="160" y1="95" x2="300" y2="45" stroke="var(--good)" stroke-width="2"/><line x1="160" y1="115" x2="300" y2="165" stroke="var(--bad)" stroke-width="2"/>
-        <text x="220" y="58" font-size="12" font-weight="700" fill="var(--good)">${P(s.p, 0)}</text><text x="220" y="162" font-size="12" font-weight="700" fill="var(--bad)">${P(1 - s.p, 0)}</text>
-        <rect x="300" y="15" width="370" height="60" rx="8" fill="var(--surface)" stroke="var(--good)"/><text x="312" y="38" font-size="12" font-weight="700" fill="var(--text)">Good news, year 1: ${go ? 'invest ' + F.n(s.c1, 0) : 'not worth investing'}</text><text x="312" y="58" font-size="12" fill="var(--text-2)">${go ? `then ${F.n(s.cf, 1)} a year for ever: worth ${fm(v1, 2)} at year 1` : 'worth 0 at year 1'}</text>
-        <rect x="300" y="135" width="370" height="60" rx="8" fill="var(--surface)" stroke="var(--bad)"/><text x="312" y="158" font-size="12" font-weight="700" fill="var(--text)">Bad news, year 1: stop</text><text x="312" y="178" font-size="12" fill="var(--text-2)">spend nothing more: worth 0</text></svg>`;
-      const pts = []; for (let i = 0; i <= 100; i++) { const p = i / 100; pts.push([p, -s.c0 + p * v1u / (1 + s.r)]); }
-      const ys = pts.map(q => q[1]);
-      lineChart(chart, { width: 620, height: 240, aria: 'NPV against the probability of good news', x: { min: 0, max: 1, fmt: v => P(v, 0), label: 'Probability of good news' }, y: { min: Math.min(...ys, 0) * 1.1 - 0.5, max: Math.max(...ys, 0) * 1.1 + 0.5, fmt: v => fm(v, 0) },
-        series: [{ name: 'NPV', color: 'var(--s1)', width: 3, data: pts }, { name: '', label: false, color: 'var(--text-3)', width: 1, dash: '3 3', data: [[0, 0], [1, 0]] }],
-        marks: [{ x: s.p, label: 'p' }], dots: isFinite(pStar) && pStar <= 1 ? [{ x: pStar, y: 0, color: 'var(--s1)', label: 'break-even ' + P(pStar, 0), below: true }] : [],
-        tipFmt: x => `<b>p = ${P(x, 0)}</b><br>NPV ${fm(-s.c0 + x * v1u / (1 + s.r), 2)}` });
-      cmp.innerHTML = `<div class="formula">If the firm had to spend the ${F.n(s.c1, 0)} at year 1 whatever happens:<br>NPV = −${F.n(s.c0, 1)} + [−${F.n(s.c1, 0)} + (${F.n(s.p, 2)} × ${F.n(s.cf, 1)} + ${F.n(1 - s.p, 2)} × ${F.n(s.bad, 1)}) ÷ ${F.n(s.r, 3)}] ÷ ${F.n(1 + s.r, 3)} = <b>${fm(commit, 2)}</b></div>
-        <p class="muted">Being able to stop after bad news is worth ${fm(npv - commit, 2)} here. In the bad branch the firm saves the ${F.n(s.c1, 0)} it would otherwise have sunk into a project that earns ${F.n(s.bad, 1)} a year.</p>`;
-    }
-    buildCtl();
-    const badS = slider('Cash flow a year if the news is bad (only used below)', 0, 5, 0.5, s.bad, v => F.n(v, 1), v => { s.bad = v; draw(); });
-    el.append(h('div', { class: 'card' },
-      h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Staged investment and expected NPV'),
-      h('p', { class: 'lede', html: 'A small first investment today reveals, by the end of year 1, whether the big investment is worth making. Value each branch, weight it by its probability, and discount (slide 234). The big investment is made <b>only</b> after good news.' }),
-      h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'), ...UN_PRESETS.map(([t, f]) => h('button', { class: 'btn small', onclick: () => { s = f(); buildCtl(); badS.set(s.bad); draw(); } }, t)))));
-    el.append(h('div', { class: 'grid side' },
-      h('div', null, h('div', { class: 'card' }, h('h3', null, 'Inputs'), ctl)),
-      h('div', null, h('div', { class: 'card' }, kpi, tree),
-        h('div', { class: 'card' }, h('h3', null, 'NPV as a function of the probability of success'), chart),
-        h('div', { class: 'card' }, h('h3', null, 'Value of the option to stop'), badS, cmp))));
-    draw();
-  }
-
   /* =========================================================== REAL WORLD */
   function renderReal(el) {
     const host = h('div'); el.append(host);
@@ -464,9 +404,9 @@
     { q: 'Budget: 10, projects cannot be split. X costs 6 (NPV 3.0, PI 0.50); Y costs 5 (NPV 2.4, PI 0.48); Z costs 5 (NPV 2.3, PI 0.46). What does the PI ranking give, and what is best?', opts: ['PI: X, total 3.0. Best: Y + Z, total 4.7', 'PI: X + Y, total 5.4, which is best', 'PI: X, which is best', 'PI: Y + Z, which is best'], a: 0,
       why: 'After X (6), neither Y nor Z fits in the 4 that is left, so the PI ranking ends with 3.0 and money unused. Y + Z use the whole 10 and give 4.7. When projects cannot be split, check the combinations.',
       whyWrong: { 1: 'X + Y cost 11, more than the budget.', 2: 'Y + Z together beat X.', 3: 'The PI ranking starts with X, the highest PI.' } },
-    { q: 'Rights and a test well cost 11 today. There is a 40% chance of oil. If found, the firm spends 20 at year 1 and then earns 9 a year for ever from year 2. r = 15%. What is the NPV?', opts: ['−11 + 0.4 × 60 ÷ 1.15 = 9.87', '−11 + 0.4 × (−20 + 60) ÷ 1.15 = 2.91', '−11 − 20 ÷ 1.15 + 0.4 × 60 ÷ 1.15 = −7.52', '−11 + 0.4 × (−20 + 60) = 5.00'], a: 1,
-      why: 'At year 1, with oil: −20 + 9 ÷ 0.15 = 40. That happens with probability 0.4; otherwise nothing more is spent. NPV = −11 + 0.4 × 40 ÷ 1.15 = 2.91 (slide 234).',
-      whyWrong: { 0: 'This forgets the 20 that must be spent to develop the field.', 2: 'This spends the 20 even when there is no oil. The firm develops the field only if it finds oil.', 3: 'The year-1 value must be discounted back to today.' } },
+    { q: 'Slide 229: project F has an IRR of 33.3%, higher than G\'s IRR. The NPV profiles of F and G cross at 15.6%, and G has the higher NPV at every rate below 15.6%. Only one can be done, and the cost of capital is 12%. Which should be chosen?', opts: ['F: its IRR is higher', 'G: at 12% its NPV is higher than F\'s', 'F: 33.3% is further above 12% than G\'s IRR', 'Either: both IRRs are above 12%'], a: 1,
+      why: 'For mutually exclusive projects, compare the NPVs at your own cost of capital. At 12%, below the 15.6% crossover rate, G has the higher NPV, so G adds more value. F would be better only if the cost of capital were above 15.6%.',
+      whyWrong: { 0: 'A higher IRR does not mean a higher NPV: the profiles cross.', 2: 'The size of the gap between the IRR and r is not the value added; the NPV is.', 3: 'Only one can be done, so the one with the higher NPV should be chosen.' } },
     { q: 'In the Neogi Chemical case, which item is left out of the incremental cash flows?', opts: ['The tax on the gain from selling the old line today', 'The extra allocated corporate overheads', 'The old line\'s year-10 sale that is given up', 'The working capital released in year 10'], a: 1,
       why: 'Allocated overheads are paid whether or not the line is replaced, so they are not incremental. Book depreciation is also left out; the tax saving from tax depreciation is added instead.',
       whyWrong: { 0: 'Selling the old line today triggers tax on the 15 gain: a real cash flow (−5.25).', 2: 'Replacing the line means giving up that sale: −15, with its tax given up as well (+4.66).', 3: 'Working capital put in today comes back at the end: +32 in year 10.' } },
@@ -483,7 +423,7 @@
       h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each rule.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });
-    QUIZ.forEach((q, i) => mcq(Object.assign({}, q, { q: `<span class="pill accent">Q${i + 1}</span> ${q.q}` }), box, 's16-q' + i, upd));
+    QUIZ.forEach((q, i) => mcq(Object.assign({}, q, { q: `<span class="pill accent">Q${i + 1}</span> ${q.q}` }), box, 's16-q' + i + (i === 11 ? 'b' : ''), upd));
     el.append(box);
     upd();
   }

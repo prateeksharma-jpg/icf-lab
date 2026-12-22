@@ -1,15 +1,15 @@
 /* Session 19: detailed self-study notes for every tab. Students use the lab on their own,
-   so every point is explained in full. Only what the Toy World case discussion covers. */
+   so every point is explained in full. Only what the ABC Ltd case discussion covers. */
 (function () {
   'use strict';
   const N = {};
   const T = (head, rows) => '<div class="tblwrap"><table class="tbl"><tr>' + head.map(x => `<th>${x}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map((c, i) => `<td${i === 0 ? ' style="text-align:left"' : ''}>${c}</td>`).join('') + '</tr>').join('') + '</table></div>';
 
   N.start = {
-    title: 'Session 19 notes: the Toy World case',
+    title: 'Session 19 notes: the ABC Ltd case',
     sections: [
       ['1. The decision',
-        `<p>Toy World makes plastic toys. Its sales are highly seasonal: usually over 80% of the year's sales come between August and November, ahead of Christmas. Until now it has used <b>seasonal production</b>: it makes toys only as orders arrive. For seven months its machines use only 25–30% of capacity. From August to December the workforce is expanded, put on overtime, and the machines run 16 hours a day.</p>
+        `<p>ABC Ltd makes plastic toys. Its sales are highly seasonal: usually over 80% of the year's sales come between August and November, ahead of Christmas. Until now it has used <b>seasonal production</b>: it makes toys only as orders arrive. For seven months its machines use only 25–30% of capacity. From August to December the workforce is expanded, put on overtime, and the machines run 16 hours a day.</p>
         <p>The new production manager proposes <b>level production</b>: make the same amount of toys every month of 1994, enough for the year's forecast sales of $10.0 million. The question is whether the savings are worth the money and the risk that level production brings.</p>`],
       ['2. What level production saves and what it costs',
         `<p>The case lists the effects for 1994:</p>
@@ -53,14 +53,14 @@
         <li><b>Financing risk.</b> The plan works only if the bank agrees to lend about twice the present line.</li></ul>
         <p>Seasonal production carries none of the stock risk, because it makes only what has been ordered. That is the real trade-off: lower cost against more money tied up and more exposure to the forecast.</p>`],
       ['10. Profit and cash flow',
-        `<p>Toy World earns a profit under both plans, yet it must borrow every autumn. Profit is recorded when toys are sold, but customers pay 60 days later, while wages, materials and expenses are paid as they occur. Money is tied up in receivables (and, under level production, in stock) until customers pay. The pro forma balance sheet and the cash budget show <b>when</b> the money is needed and <b>how much</b>; the income statement alone cannot.</p>`],
-      ['11. The class sheet and the case exhibits',
-        `<p>The class sheet recomputes the case's Exhibits 1 and 2 with one monthly method (interest on opening balances). Its seasonal net profit is $354.1k, against $351k printed in the case, because the case's exhibit rounds and estimates interest slightly differently. The sheet also types December payables as 334 (the case's rounded figure); the lab uses 30% × 1,115 = 334.5, so its December loan is 935.9 instead of 936.4. Nothing else differs.</p>`]
+        `<p>ABC Ltd earns a profit under both plans, yet it must borrow every autumn. Profit is recorded when toys are sold, but customers pay 60 days later, while wages, materials and expenses are paid as they occur. Money is tied up in receivables (and, under level production, in stock) until customers pay. The pro forma balance sheet and the cash budget show <b>when</b> the money is needed and <b>how much</b>; the income statement alone cannot.</p>`],
+      ['11. The class sheet and the case figures',
+        `<p>The class sheet recomputes the case's projected statements with one monthly method (interest on opening balances). Its seasonal net profit is $354.1k, against $351k printed in the case, because the case rounds and estimates interest slightly differently. The sheet also types December payables as 334 (the case's rounded figure); the lab uses 30% × 1,115 = 334.5, so its December loan is 935.9 instead of 936.4. Nothing else differs.</p>`]
     ]
   };
 
-  N.toyworld = {
-    title: 'Notes: the Toy World simulator',
+  N.simulator = {
+    title: 'Notes: the ABC Ltd simulator',
     sections: [
       ['How the simulator works',
         `<p>The simulator builds the monthly pro forma statements for 1994 with the class sheet's method (see the Start-tab notes). At 0% level output it gives the seasonal plan; at 100% with both savings, 9% and no shortfall, it gives the class sheet's level plan exactly: net profit $522.97k, peak loan $3,985.99k in September, loan of $764.62k at the year end.</p>`],
@@ -90,7 +90,7 @@
       ['A · The profit bridge',
         `<p>The bridge starts from seasonal profit before taxes and adds each effect of level production: the two savings in cost of goods sold, the storage cost, and the cost of money (more interest paid, less interest earned). The cost of money is real: it is the price of holding stock for months before it is sold.</p>`],
       ['B · A mixed schedule',
-        `<p>Level output is not all or nothing. Making a share of output evenly gives a share of the savings and needs a share of the extra stock. The curve shows the menu: each step to the right adds profit and borrowing. The share that keeps the loan within $2.0m is the most Toy World can do without new bank talks. This mix is our extension of the two plans in the case, built with the same method.</p>`],
+        `<p>Level output is not all or nothing. Making a share of output evenly gives a share of the savings and needs a share of the extra stock. The curve shows the menu: each step to the right adds profit and borrowing. The share that keeps the loan within $2.0m is the most ABC Ltd can do without new bank talks. This mix is our extension of the two plans in the case, built with the same method.</p>`],
       ['C · Forecast risk and the value of unsold toys',
         `<p>If sales fall short and unsold toys are still worth their cost, level production keeps its lead, because its margin is higher on every toy sold. The danger is a fall in value. The break-even fall = the level plan's lead in profit before taxes ÷ the unsold stock. If leftover toys must be sold off for more than that below cost, seasonal production would have earned more. Case 5 in Concept application practice works through the same idea with simple numbers.</p>`]
     ]
@@ -100,8 +100,8 @@
     title: 'Notes: seasonal businesses in India',
     sections: [
       ['Two kinds of seasonality',
-        `<ul><li><b>Seasonal sales</b> (like Toy World): seeds before the monsoon sowing, air coolers before summer, fertiliser in the kharif season. Receivables and, if the firm builds ahead, stock rise before and during the season.</li>
-        <li><b>Seasonal production</b> (Toy World's level plan turned around): sugar mills crush cane only for part of the year but sell sugar all year. Stock piles up in the crushing season and is financed by short-term bank loans until it is sold.</li></ul>`],
+        `<ul><li><b>Seasonal sales</b> (like ABC Ltd): seeds before the monsoon sowing, air coolers before summer, fertiliser in the kharif season. Receivables and, if the firm builds ahead, stock rise before and during the season.</li>
+        <li><b>Seasonal production</b> (ABC Ltd's level plan turned around): sugar mills crush cane only for part of the year but sell sugar all year. Stock piles up in the crushing season and is financed by short-term bank loans until it is sold.</li></ul>`],
       ['How to read the table',
         `<p>The table compares two balance-sheet dates six months apart: 31 March 2026 (the financial year end) and 30 September 2026 (the half-year). The change between them shows the seasonal swing in stock, receivables and short-term loans. Two dates show the direction of the swing, not its full size: the true peak and trough may fall between them.</p>`]
     ]

@@ -1,4 +1,4 @@
-/* Session 19: the Toy World case (HBS 9-295-073): seasonal or level production, and how to finance it. UI module.
+/* Session 19: the ABC Ltd case: seasonal or level production, and how to finance it. UI module.
    The engine reproduces the instructor's class sheet (Toy_World_NC.xlsx) for both plans:
    seasonal net profit $354.13k, peak bank loan $1,737.40k (October); level net profit $522.97k,
    peak bank loan $3,985.99k (September), year-end loan $764.62k. All figures in $ thousand.
@@ -26,7 +26,7 @@
     taxPay: { 2: 88, 3: 35, 5: 35, 8: 35, 11: 35 }, ltdPay: { 5: 25, 11: 25 }
   };
   const DEF = () => ({ w: 0, sav: 490, short: 0, rB: 0.09 });
-  function toyWorld(s) {
+  function abcPlan(s) {
     const T = TW, O = T.open, tot = T.F.reduce((a, b) => a + b, 0);
     const A = T.F.map((f, m) => (m >= 7 ? f * (1 - s.short) : f));       // actual sales: August–December can fall short
     const c = T.cogs - s.w * s.sav / tot;                                  // 70% − 4.9% = 65.1% under level production
@@ -56,18 +56,18 @@
       peak, peakM, peakInv, peakInvM, endNp: R[11].np, endInv: R[11].inv,
       above: R.filter(r => r.np > TW.line + 1e-6).length, zero: R.filter(r => r.np < 1e-6).length, extraInv: R[11].inv - TW.open.inv };
   }
-  const SEAS = toyWorld(DEF()), LEVEL = toyWorld(Object.assign(DEF(), { w: 1 }));
+  const SEAS = abcPlan(DEF()), LEVEL = abcPlan(Object.assign(DEF(), { w: 1 }));
   function maxShareInLine(base) {
     let lo = 0, hi = 1;
-    if (toyWorld(Object.assign({}, base, { w: 0 })).peak > TW.line) return null;
-    if (toyWorld(Object.assign({}, base, { w: 1 })).peak <= TW.line) return 1;
-    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (toyWorld(Object.assign({}, base, { w: mid })).peak <= TW.line) lo = mid; else hi = mid; }
+    if (abcPlan(Object.assign({}, base, { w: 0 })).peak > TW.line) return null;
+    if (abcPlan(Object.assign({}, base, { w: 1 })).peak <= TW.line) return 1;
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (abcPlan(Object.assign({}, base, { w: mid })).peak <= TW.line) lo = mid; else hi = mid; }
     return lo;
   }
 
   const TABS = [
     { id: 'start', t: 'Start here' },
-    { id: 'toyworld', t: 'Toy World simulator' },
+    { id: 'simulator', t: 'ABC Ltd simulator' },
     { id: 'build', t: 'Pro forma statements: month by month' },
     { id: 'tradeoff', t: 'Profit, financing and risk' },
     { id: 'real', t: 'Seasonal businesses in India' },
@@ -80,7 +80,7 @@
       root.append(h('section', { class: 'panel', id: 'panel-' + tb.id }));
     });
     renderStart($('#panel-start'));
-    renderSim($('#panel-toyworld'));
+    renderSim($('#panel-simulator'));
     renderBuild($('#panel-build'));
     renderTradeoff($('#panel-tradeoff'));
     renderReal($('#panel-real'));
@@ -121,11 +121,11 @@
   function renderStart(el) {
     const S = SEAS, Lv = LEVEL;
     el.append(h('div', { class: 'card hero' },
-      h('div', { class: 'kicker' }, 'Session 19 · The Toy World case'),
+      h('div', { class: 'kicker' }, 'Session 19 · The ABC Ltd case'),
       h('h1', null, 'Seasonal and level production: profit, working capital and bank financing'),
-      h('p', { class: 'lede', html: 'In January 1994 the president of Toy World, a maker of plastic toys, must decide whether to switch from <b>seasonal production</b> (make the toys as orders arrive, mostly from August to December) to <b>level production</b> (make the same amount every month). Level production is cheaper to run, but it builds a large stock of toys before Christmas, and that stock must be financed. The session answers the question with <b>pro forma statements</b>: a monthly income statement, balance sheet and cash budget for 1994 under each plan, with the <b>bank loan as the plug</b>. The comparison sets the extra profit against the extra borrowing and the extra risk.' }),
+      h('p', { class: 'lede', html: 'In January 1994 the president of ABC Ltd, a maker of plastic toys, must decide whether to switch from <b>seasonal production</b> (make the toys as orders arrive, mostly from August to December) to <b>level production</b> (make the same amount every month). Level production is cheaper to run, but it builds a large stock of toys before Christmas, and that stock must be financed. The session answers the question with <b>pro forma statements</b>: a monthly income statement, balance sheet and cash budget for 1994 under each plan, with the <b>bank loan as the plug</b>. The comparison sets the extra profit against the extra borrowing and the extra risk.' }),
       h('div', { class: 'row', style: { marginTop: '10px' } },
-        h('button', { class: 'btn primary', onclick: () => go('toyworld') }, 'Toy World simulator →'),
+        h('button', { class: 'btn primary', onclick: () => go('simulator') }, 'ABC Ltd simulator →'),
         h('button', { class: 'btn', onclick: () => go('build') }, 'Statements month by month'),
         h('button', { class: 'btn', onclick: () => go('tradeoff') }, 'Profit, financing and risk'),
         h('button', { class: 'btn', onclick: () => go('cases') }, 'Concept application practice'))));
@@ -145,7 +145,7 @@
         ${row('Months with the loan above the $2,000k line', S.above, Lv.above + ' (June–November)')}
         ${row('Months with no bank loan (clean-up)', S.zero + ' (January–July)', Lv.zero + ' (January–February)')}
         ${row('Bank loan at 31 Dec 1994', F.usd(S.endNp, 1), F.usd(Lv.endNp, 1))}</table>` }),
-      h('p', { class: 'muted', html: 'The seasonal column is the class sheet\'s recomputation of the case\'s Exhibits 1 and 2 with the same monthly method (the case itself prints net profit $351k). Both columns are presets in the <b>Toy World simulator</b>.' })));
+      h('p', { class: 'muted', html: 'The seasonal column is the class sheet\'s recomputation of the case\'s projected statements with the same monthly method (the case itself prints net profit $351k). Both columns are presets in the <b>ABC Ltd simulator</b>.' })));
 
     el.append(h('div', { class: 'card' },
       h('h2', null, '2 · Summary of the session'),
@@ -224,7 +224,7 @@
     const buildSav = () => { savSeg.innerHTML = ''; savSeg.append(h('div', { class: 'muted', style: { marginBottom: '4px' } }, 'Savings from level production'), seg([{ v: 490, t: 'Overtime + direct labour ($490k)' }, { v: 225, t: 'Overtime only ($225k)' }], s.sav, v => { s.sav = v; draw(); })); };
     const setAll = o => { Object.assign(s, o); sl.w.set(s.w); sl.short.set(s.short); sl.rB.set(s.rB); buildSav(); draw(); };
     function draw() {
-      const E = toyWorld(s);
+      const E = abcPlan(s);
       const ok = E.peak <= TW.line + 1e-6, clean = E.zero >= 1;
       kpi.innerHTML = `<div class="statrow">
         <div class="statbox stat"><div class="v">${k$(E.ni, 1)}</div><div class="l">net profit 1994 (seasonal ${k$(SEAS.ni, 1)})</div></div>
@@ -257,8 +257,8 @@
     }
     el.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Simulation'),
-      h('h2', null, 'Toy World simulator: monthly pro forma statements for 1994'),
-      h('p', { class: 'lede', html: 'Choose how much of the output Toy World makes on a level schedule, from 0% (seasonal production, the case\'s Exhibits 1 and 2) to 100% (level production, the class sheet). The simulator rebuilds the monthly income statement, balance sheet, cash budget and stock schedule, with the bank loan as the plug. You can also test a weaker Christmas season, smaller savings and a different bank rate.' }),
+      h('h2', null, 'ABC Ltd simulator: monthly pro forma statements for 1994'),
+      h('p', { class: 'lede', html: 'Choose how much of the output ABC Ltd makes on a level schedule, from 0% (seasonal production, as in the case) to 100% (level production, the class sheet). The simulator rebuilds the monthly income statement, balance sheet, cash budget and stock schedule, with the bank loan as the plug. You can also test a weaker Christmas season, smaller savings and a different bank rate.' }),
       h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Start from:'),
         h('button', { class: 'btn small', onclick: () => setAll(DEF()) }, 'Seasonal production (class sheet)'),
         h('button', { class: 'btn small', onclick: () => setAll(Object.assign(DEF(), { w: 1 })) }, 'Level production (class sheet)')),
@@ -288,8 +288,8 @@
         ['2 · Output, purchases and stock', lvl
           ? `<div class="formula">Level output at cost = 10,000 × 65.1% ÷ 12 = ${F.usd(r.out, 1)} every month<br>Cost of goods sold = 65.1% × ${F.usd(r.sales, 0)} = ${F.usd(r.cogs, 2)}<br>Closing stock = ${F.usd(r.invOB, 2)} + ${F.usd(r.out, 1)} − ${F.usd(r.cogs, 2)} = <b>${F.usd(r.inv, 2)}</b><br>Materials bought = 3,000 ÷ 12 = ${F.usd(r.pur, 0)}, so payables at the month end = <b>${F.usd(r.ap, 0)}</b> (30 days)<br>Wages and other production costs = ${F.usd(r.out, 1)} − ${F.usd(r.pur, 0)} = ${F.usd(r.wages, 1)}</div>`
           : `<div class="formula">Toys are made as they are sold: output = cost of goods sold = 70% × ${F.usd(r.sales, 0)} = ${F.usd(r.out, 1)}<br>Stock stays at <b>${F.usd(r.inv, 0)}</b><br>Materials bought = 30% × ${F.usd(r.sales, 0)} = ${F.usd(r.pur, 1)}, so payables at the month end = <b>${F.usd(r.ap, 1)}</b> (30 days)<br>Wages and other production costs = ${F.usd(r.out, 1)} − ${F.usd(r.pur, 1)} = ${F.usd(r.wages, 1)}</div>`],
-        ['3 · Income statement', `<div class="formula">Gross profit = ${F.usd(r.sales, 0)} − ${F.usd(r.cogs, 2)} = ${F.usd(r.gp, 2)}<br>Operating expenses = 200${lvl ? ` + storage ${F.usd(r.stor, 2)} = ${F.usd(r.opex, 2)}<br>&nbsp;&nbsp;&nbsp;&nbsp;(storage = 115 × this month's stock ÷ the year's total of month-end stock)` : ` = ${F.usd(r.opex, 2)}`}<br>Interest expense = opening bank loan ${F.usd(r.npOB, 2)} × 9% ÷ 12<br>&nbsp;&nbsp;&nbsp;&nbsp;+ long-term debt ${F.usd((m ? E.R[m - 1].ltd : TW.open.ltd) + TW.open.ltdc, 0)} × 9.625% ÷ 12 = ${F.usd(r.ie, 3)}<br>Interest income = opening cash ${F.usd(r.cashOB, 2)} × 4% ÷ 12 = ${F.usd(r.ii, 3)}<br>Profit before taxes = ${sg2(r.pbt, 2)}; tax at 34% = ${sg2(r.tx, 2)}; <b>net profit = ${sg2(r.ni, 2)}</b></div>${r.pbt < 0 ? '<p class="muted">A loss gives a tax credit (negative tax), as in the case\'s Exhibit 2.</p>' : ''}`],
-        ['4 · Accrued taxes', `<div class="formula">Accrued taxes = opening ${sg2(r.accOB, 2)} + this month's tax ${sg2(r.tx, 2)} − tax paid ${F.usd(r.taxP, 0)} = <b>${sg2(r.acc, 2)}</b></div><p class="muted">The tax charge builds up month by month, but tax is paid only on the dates in the case: $88k for 1993 on 15 March, and $35k on 15 April, June, September and December. A negative balance means Toy World has paid (or been credited with) more than its tax so far.</p>`],
+        ['3 · Income statement', `<div class="formula">Gross profit = ${F.usd(r.sales, 0)} − ${F.usd(r.cogs, 2)} = ${F.usd(r.gp, 2)}<br>Operating expenses = 200${lvl ? ` + storage ${F.usd(r.stor, 2)} = ${F.usd(r.opex, 2)}<br>&nbsp;&nbsp;&nbsp;&nbsp;(storage = 115 × this month's stock ÷ the year's total of month-end stock)` : ` = ${F.usd(r.opex, 2)}`}<br>Interest expense = opening bank loan ${F.usd(r.npOB, 2)} × 9% ÷ 12<br>&nbsp;&nbsp;&nbsp;&nbsp;+ long-term debt ${F.usd((m ? E.R[m - 1].ltd : TW.open.ltd) + TW.open.ltdc, 0)} × 9.625% ÷ 12 = ${F.usd(r.ie, 3)}<br>Interest income = opening cash ${F.usd(r.cashOB, 2)} × 4% ÷ 12 = ${F.usd(r.ii, 3)}<br>Profit before taxes = ${sg2(r.pbt, 2)}; tax at 34% = ${sg2(r.tx, 2)}; <b>net profit = ${sg2(r.ni, 2)}</b></div>${r.pbt < 0 ? '<p class="muted">A loss gives a tax credit (negative tax), as in the case.</p>' : ''}`],
+        ['4 · Accrued taxes', `<div class="formula">Accrued taxes = opening ${sg2(r.accOB, 2)} + this month's tax ${sg2(r.tx, 2)} − tax paid ${F.usd(r.taxP, 0)} = <b>${sg2(r.acc, 2)}</b></div><p class="muted">The tax charge builds up month by month, but tax is paid only on the dates in the case: $88k for 1993 on 15 March, and $35k on 15 April, June, September and December. A negative balance means ABC Ltd has paid (or been credited with) more than its tax so far.</p>`],
         ['5 · Cash budget', `<div class="formula">Inflows = collections ${F.usd(r.coll, 0)} + interest income ${F.usd(r.ii, 2)} = ${F.usd(r.inflow, 2)}<br>Outflows = suppliers ${F.usd(r.payV, 1)} (last month's purchases) + tax ${F.usd(r.taxP, 0)} + debt repayment ${F.usd(r.ltdP, 0)}<br>&nbsp;&nbsp;&nbsp;&nbsp;+ operating expenses ${F.usd(r.opex, 2)} + interest ${F.usd(r.ie, 3)} + wages ${F.usd(r.wages, 1)} = ${F.usd(r.outflow, 2)}<br>Net inflow = <b>${sg2(r.net, 2)}</b><br>Cash before borrowing = ${F.usd(r.cashOB, 2)} + (${sg2(r.net, 2)}) = ${sg2(r.pre, 2)}</div>`],
         ['6 · The bank loan (the plug)', `<div class="formula">Minimum cash = 200. Loan change = the larger of (200 − cash before borrowing) and (− opening loan) = ${sg2(r.chg, 2)}<br>Closing bank loan = ${F.usd(r.npOB, 2)} + (${sg2(r.chg, 2)}) = <b>${F.usd(r.np, 2)}</b>; closing cash = <b>${F.usd(r.cash, 2)}</b></div><p class="muted">If cash before borrowing is below $200k, the bank lends the gap. If it is above, the surplus repays the loan; once the loan is zero, spare cash builds up and earns interest.</p>`],
         ['7 · The balance sheet balances', `<div class="formula">Assets = cash ${F.usd(r.cash, 1)} + receivables ${F.usd(r.ar, 0)} + stock ${F.usd(r.inv, 1)} + plant 1,176 = ${F.usd(r.ta, 2)}<br>Liabilities and equity = payables ${F.usd(r.ap, 1)} + bank ${F.usd(r.np, 1)} + accrued taxes ${sg2(r.acc, 1)}<br>&nbsp;&nbsp;&nbsp;&nbsp;+ current long-term debt 50 + long-term debt ${F.usd(r.ltd, 0)} + equity ${F.usd(r.eq, 1)} = ${F.usd(r.tl, 2)}</div><p class="muted">Equity grows by each month's net profit (no dividends). Because the loan is the plug, the two sides always agree.</p>`]];
@@ -326,14 +326,14 @@
         <tr class="hl"><td style="text-align:left">Change in profit before taxes</td><td style="text-align:left" class="muted">${F.usd(Lv.pbt, 1)} − ${F.usd(S.pbt, 1)}</td><td><b>${sv(Lv.pbt - S.pbt)}</b></td></tr>
         <tr><td style="text-align:left">Tax at 34%</td><td></td><td>${sv(-(Lv.tx - S.tx))}</td></tr>
         <tr class="hl"><td style="text-align:left"><b>Change in net profit</b></td><td style="text-align:left" class="muted">${F.usd(Lv.ni, 1)} − ${F.usd(S.ni, 1)}</td><td><b>${sv(Lv.ni - S.ni)}</b></td></tr></table>` }),
-      h('p', { html: `The extra interest paid and the interest no longer earned (about ${F.usd(dI - dII, 0)} together) are the cost of financing the stock. They take almost a third of the ${F.usd(490 - 115, 0)} saved after storage. If only the overtime saving is real, level production earns <b>${k$(toyWorld(Object.assign(DEF(), { w: 1, sav: 225 })).ni, 1)}</b>, less than seasonal production's ${k$(S.ni, 1)}.` })));
+      h('p', { html: `The extra interest paid and the interest no longer earned (about ${F.usd(dI - dII, 0)} together) are the cost of financing the stock. They take almost a third of the ${F.usd(490 - 115, 0)} saved after storage. If only the overtime saving is real, level production earns <b>${k$(abcPlan(Object.assign(DEF(), { w: 1, sav: 225 })).ni, 1)}</b>, less than seasonal production's ${k$(S.ni, 1)}.` })));
 
     /* B: a mixed schedule */
     const mix = { w: 0.5 }, mOut = h('div'), mChart = h('div');
-    const curve = []; for (let i = 0; i <= 100; i++) { const E = toyWorld(Object.assign(DEF(), { w: i / 100 })); curve.push([E.peak, E.ni, i / 100]); }
-    const wStar = maxShareInLine(DEF()), Estar = toyWorld(Object.assign(DEF(), { w: wStar }));
+    const curve = []; for (let i = 0; i <= 100; i++) { const E = abcPlan(Object.assign(DEF(), { w: i / 100 })); curve.push([E.peak, E.ni, i / 100]); }
+    const wStar = maxShareInLine(DEF()), Estar = abcPlan(Object.assign(DEF(), { w: wStar }));
     function drawMix() {
-      const E = toyWorld(Object.assign(DEF(), { w: mix.w }));
+      const E = abcPlan(Object.assign(DEF(), { w: mix.w }));
       lineChart(mChart, { width: 900, height: 280, aria: 'Net profit against peak bank loan for different shares of level output', x: { min: 1500, max: 4200, fmt: v => F.usd(v, 0), label: 'Peak bank loan in 1994 ($ thousand)' }, y: { min: 340, max: 540, fmt: v => F.usd(v, 0) },
         series: [{ name: 'Share of level output, 0% to 100%', label: false, color: 'var(--s1)', width: 3, data: curve.map(c => [c[0], c[1]]) }],
         dots: [{ x: SEAS.peak, y: SEAS.ni, color: 'var(--s2)', label: 'seasonal' }, { x: LEVEL.peak, y: LEVEL.ni, color: 'var(--s7)', label: 'level' }, { x: E.peak, y: E.ni, color: 'var(--s1)', label: P(mix.w, 0) }],
@@ -343,7 +343,7 @@
     }
     el.append(h('div', { class: 'card' },
       h('h3', null, 'B · Between the two plans: making part of the output on a level schedule'),
-      h('p', { html: `The case gives two plans, but Toy World could also mix them: make a fixed share of the year's output evenly every month, and the rest to order. Each point on the curve is one such mix, built with the same monthly method (the saving and the storage cost are scaled by the share; this proportional scaling is a simplifying assumption). Every extra point of level output adds profit and adds borrowing. The largest share that keeps the loan within the $2.0m line is about <b>${P(wStar, 0)}</b>, with net profit of ${k$(Estar.ni, 1)}.` }),
+      h('p', { html: `The case gives two plans, but ABC Ltd could also mix them: make a fixed share of the year's output evenly every month, and the rest to order. Each point on the curve is one such mix, built with the same monthly method (the saving and the storage cost are scaled by the share; this proportional scaling is a simplifying assumption). Every extra point of level output adds profit and adds borrowing. The largest share that keeps the loan within the $2.0m line is about <b>${P(wStar, 0)}</b>, with net profit of ${k$(Estar.ni, 1)}.` }),
       slider('Share of output made on a level schedule', 0, 1, 0.01, mix.w, v => P(v, 0), v => { mix.w = v; drawMix(); }),
       mChart, mOut,
       h('p', { class: 'muted' }, 'This mix is not in the case. It only blends the two plans the case gives, to show that the choice need not be all or nothing.')));
@@ -353,12 +353,12 @@
     const risk = { wd: 0.2 }, rOut = h('div'), sg = x => (x < -1e-9 ? '−' : '') + F.usd(Math.abs(x), 1);
     function drawRisk() {
       const rows = [0, 0.1, 0.2, 0.3].map(sh => {
-        const a = toyWorld(Object.assign(DEF(), { short: sh })), b = toyWorld(Object.assign(DEF(), { w: 1, short: sh }));
+        const a = abcPlan(Object.assign(DEF(), { short: sh })), b = abcPlan(Object.assign(DEF(), { w: 1, short: sh }));
         const lead = b.pbt - a.pbt, be = b.extraInv > 1 ? lead / b.extraInv : null, niW = b.ni - risk.wd * b.extraInv * (1 - TW.tax);
         return `<tr><td style="text-align:left">${sh ? P(sh, 0) + ' below' : 'As forecast'}</td><td>${sg(a.ni)}</td><td>${sg(b.ni)}</td><td>${F.usd(b.endInv, 0)}</td><td>${F.usd(b.endNp, 0)}</td><td>${be == null ? '–' : P(be, 1)}</td><td style="color:${niW >= a.ni ? 'var(--good)' : 'var(--bad)'}">${sg(niW)}</td></tr>`;
       }).join('');
       rOut.innerHTML = `<div class="tblwrap"><table class="tbl"><tr><th style="text-align:left">August–December sales</th><th>Seasonal: net profit</th><th>Level: net profit (unsold toys at cost)</th><th>Level: stock at 31 Dec</th><th>Level: bank loan at 31 Dec</th><th>Level: break-even fall in the value of unsold toys</th><th>Level: net profit if unsold toys lose ${P(risk.wd, 0)} of their cost</th></tr>${rows}</table></div>
-        <p class="muted">Seasonal production makes only what is ordered, so a weak season leaves no extra stock. Its loan at 31 December is lower too (${F.usd(toyWorld(Object.assign(DEF(), { short: 0.2 })).endNp, 0)} at 20% below forecast). The break-even fall is the level plan's lead in profit before taxes divided by the unsold stock: a larger fall in value makes level production the worse plan. A fall in the value of unsold toys is a loss, so it also cuts tax at 34%.</p>`;
+        <p class="muted">Seasonal production makes only what is ordered, so a weak season leaves no extra stock. Its loan at 31 December is lower too (${F.usd(abcPlan(Object.assign(DEF(), { short: 0.2 })).endNp, 0)} at 20% below forecast). The break-even fall is the level plan's lead in profit before taxes divided by the unsold stock: a larger fall in value makes level production the worse plan. A fall in the value of unsold toys is a loss, so it also cuts tax at 34%.</p>`;
     }
     el.append(h('div', { class: 'card' },
       h('h3', null, 'C · Forecast risk: Christmas sales below the forecast'),
@@ -376,22 +376,22 @@
 
   /* =========================================================== CONCEPT CHECKS */
   const QUIZ = [
-    { q: 'Under seasonal production, Toy World\'s stock stays at $586k in every month of 1994. Why?', opts: ['Toys are made as orders arrive and shipped the same day, so output equals sales', 'The bank does not allow the stock to rise', 'Stock is valued at the 1993 cost', 'Materials are bought only once a year'], a: 0,
+    { q: 'Under seasonal production, ABC Ltd\'s stock stays at $586k in every month of 1994. Why?', opts: ['Toys are made as orders arrive and shipped the same day, so output equals sales', 'The bank does not allow the stock to rise', 'Stock is valued at the 1993 cost', 'Materials are bought only once a year'], a: 0,
       why: 'The case says production and sales in each month tend to be equal, because shipments are made on the day an order is produced. Output = cost of goods sold, so closing stock = opening stock every month.',
       whyWrong: { 1: 'The bank\'s conditions concern the loan, not the stock.', 2: 'Valuation does not change the quantity. Stock is flat because output equals sales.', 3: 'Purchases are made weekly, for the coming week\'s production.' } },
-    { q: 'Under level production, Toy World makes 10,000 × 65.1% ÷ 12 = $542.5k of toys (at cost) every month. In which month is the stock highest?', opts: ['July', 'September', 'December', 'January'], a: 0,
+    { q: 'Under level production, ABC Ltd makes 10,000 × 65.1% ÷ 12 = $542.5k of toys (at cost) every month. In which month is the stock highest?', opts: ['July', 'September', 'December', 'January'], a: 0,
       why: 'Stock rises in every month in which output ($542.5k) is larger than cost of goods sold. That is true from January to July (July\'s cost of goods sold is only 65.1% × 160 = $104.2k). From August to December, monthly cost of goods sold is larger than the $542.5k of output, so the stock falls. The peak is $3,732.5k at the end of July.',
       whyWrong: { 1: 'September is when the bank loan peaks. Stock has already fallen to $2,565k by then.', 2: 'By December the stock is back to $586k.', 3: 'January is the first month of the build-up, not its end.' } },
-    { q: 'Under level production the stock peaks in July, but the bank loan peaks in September. Why is the loan still rising in August and September?', opts: ['Receivables are building: August and September sales are collected only in October and November', 'Interest on the loan is added to it', 'Taxes are paid in August and September', 'Toy World buys more materials in August and September'], a: 0,
+    { q: 'Under level production the stock peaks in July, but the bank loan peaks in September. Why is the loan still rising in August and September?', opts: ['Receivables are building: August and September sales are collected only in October and November', 'Interest on the loan is added to it', 'Taxes are paid in August and September', 'ABC Ltd buys more materials in August and September'], a: 0,
       why: 'Customers pay after 60 days. In August and September the stock turns into receivables, not cash, while wages, materials and operating expenses are still paid. Receivables reach $3,460k at the end of September. The loan falls once October brings in August\'s sales.',
       whyWrong: { 1: 'Interest is paid in cash each month. It adds only $25–30k a month at the peak, far less than the rise in the loan.', 2: 'Only one tax payment ($35k, 15 September) falls in these months.', 3: 'Under level production purchases are the same every month: 3,000 ÷ 12 = $250k.' } },
-    { q: 'Customers pay Toy World after 60 days. What are receivables at the end of October 1994 (September sales $1,840k, October sales $2,140k)?', opts: ['$3,980k', '$2,140k', '$1,840k', '$4,425k'], a: 0,
-      why: 'With a 60-day collection period, the sales of the last two months are still unpaid: 1,840 + 2,140 = $3,980k (Exhibit 1).',
+    { q: 'Customers pay ABC Ltd after 60 days. What are receivables at the end of October 1994 (September sales $1,840k, October sales $2,140k)?', opts: ['$3,980k', '$2,140k', '$1,840k', '$4,425k'], a: 0,
+      why: 'With a 60-day collection period, the sales of the last two months are still unpaid: 1,840 + 2,140 = $3,980k.',
       whyWrong: { 1: 'This counts one month of sales: a 30-day period.', 2: 'September\'s sales are unpaid, but so are October\'s.', 3: 'This is the November figure (2,140 + 2,285).' } },
     { q: 'In the pro forma balance sheets, why is the bank loan (notes payable) the "plug"?', opts: ['Every other line follows from the plan; the loan is whatever keeps cash at its $200k minimum', 'The bank sets the loan in advance for each month', 'The loan equals receivables plus stock', 'The loan is the largest liability'], a: 0,
-      why: 'Sales, collections, stock, payables, taxes, debt repayments and profit are all forecast first. Cash must stay at $200k. The loan then fills the gap, so the balance sheet balances (footnote f of Exhibit 1).',
-      whyWrong: { 1: 'The bank sets a limit ($2.0m), not a monthly amount. Toy World borrows only what it needs.', 2: 'Receivables and stock are what the loan finances, but the loan is much smaller than them.', 3: 'Size has nothing to do with it. The loan is the item left free to balance the statement.' } },
-    { q: 'Under level production Toy World buys $250k of materials every month on net 30. What are its accounts payable at the end of each month?', opts: ['$250k', '$500k', '$3,000k', '$125k'], a: 0,
+      why: 'Sales, collections, stock, payables, taxes, debt repayments and profit are all forecast first. Cash must stay at $200k. The loan then fills the gap, so the balance sheet balances.',
+      whyWrong: { 1: 'The bank sets a limit ($2.0m), not a monthly amount. ABC Ltd borrows only what it needs.', 2: 'Receivables and stock are what the loan finances, but the loan is much smaller than them.', 3: 'Size has nothing to do with it. The loan is the item left free to balance the statement.' } },
+    { q: 'Under level production ABC Ltd buys $250k of materials every month on net 30. What are its accounts payable at the end of each month?', opts: ['$250k', '$500k', '$3,000k', '$125k'], a: 0,
       why: 'Purchases are paid 30 days later, so at each month end only that month\'s purchases are unpaid: 3,000 ÷ 12 = $250k. Under seasonal production payables follow sales instead (30% of the month\'s sales).',
       whyWrong: { 1: 'That would be two months of purchases, a 60-day payment period.', 2: 'This is the year\'s purchases.', 3: 'This is half a month of purchases.' } },
     { q: 'Level production saves $490k on cost of goods sold and adds $115k of storage, a pre-tax gain of $375k. Yet profit before taxes rises by only about $256k. What explains most of the gap?', opts: ['About $105k more interest on the larger bank loan, and about $15k less interest earned on spare cash', 'Taxes at 34%', 'Lower sales under level production', 'Higher depreciation on the plant'], a: 0,
@@ -406,25 +406,25 @@
     { q: 'Under level production, Christmas orders come in 20% below the forecast. What happens that would not happen under seasonal production?', opts: ['Toys made earlier in the year are left unsold, and the year-end loan is much higher', 'Sales fall', 'Profit falls', 'Receivables fall'], a: 0,
       why: 'Level output is fixed from January. A weak season leaves about $1,170k of extra toys in stock at 31 December and the loan at about $1,890k, against about $850k under seasonal production. Seasonal production simply makes less. Fad toys may also lose value.',
       whyWrong: { 1: 'Sales fall under both plans.', 2: 'Profit falls under both plans.', 3: 'Receivables fall under both plans, because sales fall.' } },
-    { q: 'In July 1994, Toy World\'s accrued taxes are negative (about −$470k under level production). What does that mean?', opts: ['Losses from January to July give tax credits, and estimated tax is paid anyway, so Toy World has paid more than it owes so far', 'Toy World owes $470k of tax', 'The tax rate is negative', 'An error in the balance sheet'], a: 0,
+    { q: 'In July 1994, ABC Ltd\'s accrued taxes are negative (about −$470k under level production). What does that mean?', opts: ['Losses from January to July give tax credits, and estimated tax is paid anyway, so ABC Ltd has paid more than it owes so far', 'ABC Ltd owes $470k of tax', 'The tax rate is negative', 'An error in the balance sheet'], a: 0,
       why: 'Each month\'s tax is 34% of that month\'s profit. January to July are loss months, so the tax charge is negative (a credit). Meanwhile $88k (1993 tax) and $35k in April and June are paid. The account turns positive again in the autumn, when profits arrive.',
-      whyWrong: { 1: 'A positive balance would mean tax owed. A negative one means the opposite.', 2: 'The rate is 34% throughout; the profit is negative.', 3: 'The balance sheet balances every month. The negative balance is real: Toy World has paid more tax than it owes so far.' } },
+      whyWrong: { 1: 'A positive balance would mean tax owed. A negative one means the opposite.', 2: 'The rate is 34% throughout; the profit is negative.', 3: 'The balance sheet balances every month. The negative balance is real: ABC Ltd has paid more tax than it owes so far.' } },
     { q: 'At the start of a month the bank loan is $752k and long-term debt (including the current portion) is $450k. Using the class sheet\'s method, what is that month\'s interest expense?', opts: ['$9.25k', '$5.64k', '$111.0k', '$3.61k'], a: 0,
       why: '752 × 9% ÷ 12 = 5.64, plus 450 × 9.625% ÷ 12 = 3.61, so 9.25 (January 1994 in the class sheet). Interest is charged on the balances at the start of the month.',
       whyWrong: { 1: 'This is the bank interest only.', 2: 'This is a full year of interest, not one month.', 3: 'This is the long-term debt interest only.' } },
-    { q: 'Toy World is profitable under both plans, yet it borrows heavily every autumn. Why?', opts: ['Profit is earned when toys are sold, but cash arrives 60 days later, while production costs are paid earlier', 'It pays a large dividend in the autumn', 'Its profit margins are negative in the autumn', 'It repays long-term debt in the autumn'], a: 0,
+    { q: 'ABC Ltd is profitable under both plans, yet it borrows heavily every autumn. Why?', opts: ['Profit is earned when toys are sold, but cash arrives 60 days later, while production costs are paid earlier', 'It pays a large dividend in the autumn', 'Its profit margins are negative in the autumn', 'It repays long-term debt in the autumn'], a: 0,
       why: 'Sales of August to December are booked as profit at once, but the cash comes in October to February. Meanwhile wages, materials and expenses are paid as they occur. Money is tied up in receivables (and, under level production, in stock), and the bank finances it until customers pay.',
       whyWrong: { 1: 'The case has no dividends; equity grows by the full profit.', 2: 'August to December are the profitable months.', 3: 'Only $25k is repaid in December.' } },
-    { q: 'Sugar mills such as Balrampur Chini hold far more stock and bank loans in March than in September. How does this compare with Toy World?', opts: ['It is the reverse of Toy World\'s level plan. Production is seasonal (the crushing season), but sales are spread over the year. So stock is built up and financed until it is sold', 'It is the same as Toy World\'s seasonal plan', 'Sugar mills have no working capital', 'The mills borrow to pay dividends in March'], a: 0,
+    { q: 'Sugar mills such as Balrampur Chini hold far more stock and bank loans in March than in September. How does this compare with ABC Ltd?', opts: ['It is the reverse of ABC Ltd\'s level plan. Production is seasonal (the crushing season), but sales are spread over the year. So stock is built up and financed until it is sold', 'It is the same as ABC Ltd\'s seasonal plan', 'Sugar mills have no working capital', 'The mills borrow to pay dividends in March'], a: 0,
       why: 'Cane is crushed only for part of the year, but sugar sells all year. Stock piles up during the season and the bank finances it; as the sugar is sold, the stock and the loan fall. Balrampur Chini\'s stock fell from ₹3,135 crore (March 2026) to ₹713 crore (September 2026), and its short-term loans from ₹2,261 crore to ₹303 crore.',
-      whyWrong: { 1: 'Under Toy World\'s seasonal plan, output follows sales and stock stays flat. The mill\'s stock swings because output does not follow sales.', 2: 'Stock is a large part of a sugar mill\'s working capital.', 3: 'The fall in loans follows the fall in stock, not dividends.' } }];
+      whyWrong: { 1: 'Under ABC Ltd\'s seasonal plan, output follows sales and stock stays flat. The mill\'s stock swings because output does not follow sales.', 2: 'Stock is a large part of a sugar mill\'s working capital.', 3: 'The fall in loans follows the fall in stock, not dividends.' } }];
 
   function renderConcepts(el) {
     const prog = h('div', { class: 'progressbar' }, h('div', { style: { width: '0%' } }));
     const lab = h('span', { class: 'muted' });
     const upd = () => { const q = Store.get('icf-quiz', {}); const n = QUIZ.filter((_, i) => q['s19-q' + i]).length; prog.firstChild.style.width = (n / QUIZ.length * 100) + '%'; lab.textContent = `${n} / ${QUIZ.length} answered correctly at least once`; };
     el.append(h('div', { class: 'card' }, h('div', { class: 'kicker' }, 'Concept checks'), h('h2', null, 'Concept checks: the reasoning behind each rule'),
-      h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each step of the Toy World analysis.'),
+      h('p', { class: 'lede' }, 'Pick an answer to see the explanation. Wrong answers are explained too. These questions test the reasoning behind each step of the ABC Ltd analysis.'),
       h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, prog), lab)));
     const box = h('div', { class: 'grid g2' });
     QUIZ.forEach((q, i) => mcq(Object.assign({}, q, { q: `<span class="pill accent">Q${i + 1}</span> ${q.q}` }), box, 's19-q' + i, upd));
@@ -449,5 +449,5 @@
     upd();
   }
 
-  window.S19 = { mount, TABS, go, _toyWorld: toyWorld };
+  window.S19 = { mount, TABS, go, _abcPlan: abcPlan };
 })();

@@ -12,7 +12,7 @@
   const CO = [
     { tk: 'KSCL', cons: true, n: 'Kaveri Seed', sec: 'Seeds', kind: 'Seasonal sales',
       q: [174.05, 90.25, 858.53, 218.90, 210.21, 107.11, 742.50, 244.14], inv: [1210, 1222], ar: [112, 334], stb: [0, 0],
-      note: 'Farmers buy seed before the kharif sowing, so the April–June quarter is the season. In the year to March 2026 it brought 62% of sales: a pattern as sharp as Toy World\'s. Stock was about the same at both dates, while receivables tripled after the season\'s sales. Kaveri had almost no borrowings at either date.' },
+      note: 'Farmers buy seed before the kharif sowing, so the April–June quarter is the season. In the year to March 2026 it brought 62% of sales: a pattern as sharp as ABC Ltd\'s. Stock was about the same at both dates, while receivables tripled after the season\'s sales. Kaveri had almost no borrowings at either date.' },
     { tk: 'SYMPHONY', cons: false, n: 'Symphony', sec: 'Air coolers', kind: 'Seasonal sales',
       q: [182, 368, 229, 155, 182, 199, 241, 170], inv: [97, 58], ar: [83, 4], stb: [0, 0],
       note: 'Air coolers sell before and during the summer, so sales are highest from January to June. Between March and September the summer stock was sold and paid for: stock fell from 97 to 58 and receivables from 83 to 4. Symphony had no short-term bank loans. Standalone figures (the India business), because its foreign subsidiaries have their summers at other times of the year.' },
@@ -36,7 +36,7 @@
     host.append(h('div', { class: 'card' },
       h('div', { class: 'kicker' }, 'Real-world applications · as of 21 Dec 2026'),
       h('h2', null, 'Seasonal businesses in India: sales, stock and short-term borrowing'),
-      h('p', { class: 'lede', html: 'Toy World is not unusual. Many Indian companies sell, or produce, mostly in one season. Five listed companies show the two patterns of the case: <b>seasonal sales</b> (seeds, air coolers, fertilisers), where receivables rise in the season; and <b>seasonal production with sales spread over the year</b> (sugar), where stock and bank loans pile up in the crushing season and fall as the sugar is sold, as under Toy World\'s level plan.' })));
+      h('p', { class: 'lede', html: 'ABC Ltd is not unusual. Many Indian companies sell, or produce, mostly in one season. Five listed companies show the two patterns of the case: <b>seasonal sales</b> (seeds, air coolers, fertilisers), where receivables rise in the season; and <b>seasonal production with sales spread over the year</b> (sugar), where stock and bank loans pile up in the crushing season and fall as the sugar is sold, as under ABC Ltd\'s level plan.' })));
 
     /* ---- quarterly sales chart ---- */
     let cur = 'KSCL';
@@ -70,8 +70,8 @@
       h('div', { class: 'tblwrap', html: `<table class="tbl"><tr><th rowspan="2" style="text-align:left">Company</th><th rowspan="2" style="text-align:left">Pattern</th><th colspan="3">Stock (inventories)</th><th colspan="3">Trade receivables</th><th colspan="3">Short-term borrowings</th></tr>
         <tr><th>31 Mar 26</th><th>30 Sep 26</th><th>Change</th><th>31 Mar 26</th><th>30 Sep 26</th><th>Change</th><th>31 Mar 26</th><th>30 Sep 26</th><th>Change</th></tr>${rows}</table>` }),
       h('div', { class: 'grid g2' },
-        h('div', { class: 'callout', html: '<b>Sugar mills: Toy World\'s level plan turned around.</b> Output is bunched into the crushing season and sales are spread over the year. Balrampur Chini\'s stock fell from ₹3,135 crore to ₹713 crore between March and September, and its short-term loans from ₹2,261 crore to ₹303 crore. The bank financed the season\'s stock and was repaid as it was sold, as City Trust would be under level production.' }),
-        h('div', { class: 'callout', html: '<b>Seasonal sellers: receivables follow the season.</b> Coromandel\'s receivables tripled into its kharif season, as Toy World\'s do into Christmas. Kaveri and Symphony finance their seasons without bank loans. Their receivables move with the season, as in the case.' }))));
+        h('div', { class: 'callout', html: '<b>Sugar mills: ABC Ltd\'s level plan turned around.</b> Output is bunched into the crushing season and sales are spread over the year. Balrampur Chini\'s stock fell from ₹3,135 crore to ₹713 crore between March and September, and its short-term loans from ₹2,261 crore to ₹303 crore. The bank financed the season\'s stock and was repaid as it was sold, as City Trust would be under level production.' }),
+        h('div', { class: 'callout', html: '<b>Seasonal sellers: receivables follow the season.</b> Coromandel\'s receivables tripled into its kharif season, as ABC Ltd\'s do into Christmas. Kaveri and Symphony finance their seasons without bank loans. Their receivables move with the season, as in the case.' }))));
 
     host.append(h('div', { class: 'card', html: `<details class="srcbox"><summary>Sources, method and caveats</summary><ul class="muted">
       <li><b>Source</b>: screener.in company pages, read on 21 Dec 2026: ${CO.map(c => A(scr(c.tk, c.cons), c.n)).join(', ')}. Quarterly "Sales" from the quarterly results; inventories, trade receivables and short-term borrowings from the balance-sheet schedules at 31 March 2026 and 30 September 2026.</li>

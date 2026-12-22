@@ -1,5 +1,5 @@
-/* Session 19: the Toy World case (seasonal or level production). Five real-world cases (2 medium, then 3 hard).
-   Class conventions (Toy World class sheet): stock = opening + output − cost of goods sold; receivables = sales not
+/* Session 19: the ABC Ltd case (seasonal or level production). Five real-world cases (2 medium, then 3 hard).
+   Class conventions (ABC Ltd class sheet): stock = opening + output − cost of goods sold; receivables = sales not
    yet collected; the bank loan is the plug that keeps cash at its minimum; interest is charged on the loan at the
    start of each period. Quarterly data keep every case calculator-friendly.
    Every number in a solution is computed from the case data. */
@@ -76,7 +76,7 @@
         { t: 'The gain before interest and taxes', html: `<div class="formula">Saving = (${P(d.cS, 0)} − ${P(d.cL, 0)}) × ${r.tot} = ${L(r.save)}<br>Gain = ${n2(r.save)} − ${d.stor} (storage) = <b>${L(r.gain)}</b></div>` },
         { t: 'Extra insight (not asked): the stock must be financed', html: `Compared with keeping ₹${d.inv0} lakh, level production holds ${n2(r.extra[0])} lakh more stock at the end of Q1 and ${n2(r.extra[1])} lakh more at the end of Q2. That money is tied up until the toys are sold, so it must come from cash or a bank loan, and the interest reduces the ₹${n2(r.gain)} lakh gain. At the end of Q3 stock is only ${n2(r.inv[2])} lakh. Q3 still works: the firm has ${n2(r.inv[1])} + ${n2(r.out)} = ${n2(r.q3have)} lakh of toys to sell, against ${n2(r.cogs[2])} lakh needed.` }];
     },
-    takeaway: (d, r) => `Level production turns a seasonal pattern of sales into a seasonal pattern of stock. The saving comes from the factory (${L(r.save)} a year here). The cost comes from storing and financing the toys made ahead of the season. Toy World faced the same trade-off, on a much larger scale.`
+    takeaway: (d, r) => `Level production turns a seasonal pattern of sales into a seasonal pattern of stock. The saving comes from the factory (${L(r.save)} a year here). The cost comes from storing and financing the toys made ahead of the season. ABC Ltd faced the same trade-off, on a much larger scale.`
   });
 
   /* ---------------- Case 2 (Medium): a quarterly cash budget and the bank loan ---------------- */
@@ -109,7 +109,7 @@
       { t: 'The cash budget', html: budgetTable(r.rows, ['Q1', 'Q2', 'Q3', 'Q4'], '₹ lakh') },
       { t: 'The answers', html: `<div class="formula">(a) Loan at the end of Q2 = <b>${L(r.loanQ2)}</b><br>(b) Largest loan = <b>${L(r.peak)}</b>, at the end of Q${r.pq + 1}<br>(c) Cash at the end of Q4 = <b>${L(r.cashQ4)}</b></div>` },
       { t: 'Extra insight (not asked): profit and cash', html: `Profit for the year = ${sum(d.S)} × ${P(1 - d.c, 0)} − 4 × ${d.other} = ${L(r.profit)}. Cash rises by the same amount, from ₹${d.m} to ₹${n2(r.cashQ4)} lakh, because receivables end the year where they started (₹${d.prev} lakh). Within the year the two part ways. At the end of Q3 dealers owe ₹${d.S[2]} lakh, and that is why the firm needs a ₹${n2(r.peak)} lakh loan although it is profitable.` }],
-    takeaway: (d, r) => `A profitable seasonal firm can still need a large bank loan. Cash goes out when the goods are made and comes in a quarter after they are sold. The loan peaks when receivables peak, at the end of the busy quarter, and is repaid as dealers pay. This is the same pattern as Toy World's Exhibit 1.`
+    takeaway: (d, r) => `A profitable seasonal firm can still need a large bank loan. Cash goes out when the goods are made and comes in a quarter after they are sold. The loan peaks when receivables peak, at the end of the busy quarter, and is repaid as dealers pay. This is the same pattern as ABC Ltd's seasonal plan.`
   });
 
   /* ---------------- Case 3 (Hard): seasonal or level production, profit and peak borrowing ---------------- */
@@ -156,7 +156,7 @@
         { t: 'Profit under each plan', html: `<div class="formula">(d) Seasonal: ${r.tot} − ${P(d.cS, 0)} × ${r.tot} − 4 × ${d.other} − interest ${n2(r.iS)} = <b>${L(r.pS)}</b><br>(e) Level: ${r.tot} − ${P(d.cL, 0)} × ${r.tot} − 4 × ${d.other} − ${d.stor} − interest ${n2(r.iL)} = <b>${L(r.pL)}</b></div>Check: stock ends the year where it started under both plans. Receivables rise from ₹${d.prev} lakh to ₹${d.S[3]} lakh, which is profit not yet collected. So each plan's profit = rise in cash + rise in receivables: (${n2(r.rS[3].cash)} − ${d.m}) + (${d.S[3]} − ${d.prev}) and (${n2(r.rL[3].cash)} − ${d.m}) + (${d.S[3]} − ${d.prev}).` },
         { t: 'Why the level plan borrows more', html: `Under level production the firm spends ₹${n2(r.outL + d.other + d.stor / 4)} lakh every quarter, including the slow Q1 and Q2, but its cash still arrives a quarter after each sale. At the end of Q3 it holds ₹${n2(r.inv[2])} lakh of umbrellas and is owed ₹${d.S[2]} lakh by dealers. Seasonal production spends little until the season, so it borrows less.` }];
     },
-    takeaway: (d, r) => `Level production raises profit from ${L(r.pS)} to ${L(r.pL)}, but its loan peaks at ${L(r.peakL)}, above the ₹${d.line} lakh line. The extra profit is real only if the bank will lend more, usually against the stock and receivables. Otherwise the firm can level only part of its output. This is the Toy World decision in miniature.`
+    takeaway: (d, r) => `Level production raises profit from ${L(r.pS)} to ${L(r.pL)}, but its loan peaks at ${L(r.peakL)}, above the ₹${d.line} lakh line. The extra profit is real only if the bank will lend more, usually against the stock and receivables. Otherwise the firm can level only part of its output. This is the ABC Ltd decision in miniature.`
   });
 
   /* ---------------- Case 4 (Hard): seasonal production, level sales ---------------- */
@@ -197,7 +197,7 @@
         { t: 'Interest and profit', html: `<div class="formula">(c) Interest = ${r.rows.map(x => n2(x.intr, 4)).join(' + ')} = <b>${C(r.intr)}</b><br>(d) Profit = 4 × ${d.sale} − 4 × ${n2(r.cogs, 0)} − 4 × ${d.other} − ${n2(r.intr, 4)} = <b>${C(r.profit)}</b></div>Check: stock ends the year where it started (₹${d.inv0} crore), so profit equals the rise in cash: ${n2(r.rows[3].cash, 4)} − ${d.m}.` },
         { t: 'The loan against the stock', html: `<div class="formula">(e) ${n2(r.rows[1].loan, 4)} ÷ ${n2(r.invQ2)} = <b>${P(r.cover)}</b></div>The stock is worth more than the loan, so the bank is well covered. As sugar is sold, the stock and the loan fall together.` }];
     },
-    takeaway: (d, r) => `The sugar mill is Toy World's level-production plan turned around. Output is bunched into the crushing season while sales are spread over the year, so stock piles up and the bank finances it until it is sold. Real sugar mills show the same pattern: see the Balrampur Chini and Triveni figures in the tab "Seasonal businesses in India".`
+    takeaway: (d, r) => `The sugar mill is ABC Ltd's level-production plan turned around. Output is bunched into the crushing season while sales are spread over the year, so stock piles up and the bank finances it until it is sold. Real sugar mills show the same pattern: see the Balrampur Chini and Triveni figures in the tab "Seasonal businesses in India".`
   });
 
   /* ---------------- Case 5 (Hard): level production and forecast risk ---------------- */
@@ -235,7 +235,7 @@
       { t: 'The unsold stock', html: `<div class="formula">(c) Output at cost ${n2(r.outL, 0)} − cost of toys sold ${P(d.cL, 0)} × ${n2(r.act, 0)} = ${n2(r.outL, 0)} − ${n2(d.cL * r.act, 0)} = <b>${L(r.unsold)}</b></div>Seasonal production has no such stock: it made only what was ordered.` },
       { t: 'The break-even fall in the value of the stock', html: `<div class="formula">The level plan leads by ${n2(r.pL1)} − ${n2(r.pS1)} = ${L(r.pL1 - r.pS1)}<br>(d) Break-even fall = ${n2(r.pL1 - r.pS1)} ÷ ${n2(r.unsold)} = <b>${P(r.wd)}</b></div>If the unsold toys must be sold off at more than about ${P(r.wd, 0)} below cost, seasonal production would have earned more.` },
       { t: 'The break-even shortfall when unsold toys are worthless', html: `<div class="formula">Let s be the shortfall in Q3 and Q4 sales (forecast ${r.late}). Lost sales = ${r.late}s.<br>Seasonal: ${P(1 - d.cS, 0)} × (${r.tot} − ${r.late}s) − ${4 * d.other} = ${n2(r.pS0)} − ${n2(r.late * (1 - d.cS))}s<br>Level, stock written off: (${r.tot} − ${r.late}s) − ${n2(r.outL, 0)} − ${4 * d.other} − ${d.stor} = ${n2(r.pL0)} − ${r.late}s<br>Equal when ${n2(r.pL0)} − ${r.late}s = ${n2(r.pS0)} − ${n2(r.late * (1 - d.cS))}s ⇒ s = ${n2(r.gain)} ÷ ${n2(r.late * d.cS)} = <b>${P(r.sStar)}</b></div>` }],
-    takeaway: (d, r) => `Level production is a bet on the forecast. If the toys sell, it earns ${L(r.gain)} more. If a fad fades and leftover toys are worth nothing, a shortfall of only ${P(r.sStar, 1)} in the peak season wipes out the gain. Toy World's own products had swung by 30–35% from one year to the next, which is why this risk sat at the centre of the case.`
+    takeaway: (d, r) => `Level production is a bet on the forecast. If the toys sell, it earns ${L(r.gain)} more. If a fad fades and leftover toys are worth nothing, a shortfall of only ${P(r.sStar, 1)} in the peak season wipes out the gain. ABC Ltd's own products had swung by 30–35% from one year to the next, which is why this risk sat at the centre of the case.`
   });
 
   window.S19_PROBLEMS = problems;

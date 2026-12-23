@@ -1,5 +1,5 @@
 /* Session 19: the ABC Ltd case: seasonal or level production, and how to finance it. UI module.
-   The engine reproduces the instructor's class sheet (Toy_World_NC.xlsx) for both plans:
+   The engine reproduces the instructor's class sheet for both plans:
    seasonal net profit $354.13k, peak bank loan $1,737.40k (October); level net profit $522.97k,
    peak bank loan $3,985.99k (September), year-end loan $764.62k. All figures in $ thousand.
    Class conventions: receivables = the last two months' sales (60 days); payables = this month's purchases (30 days);
@@ -171,7 +171,7 @@
           ['Customers', 'Terms net 30, but most pay in 60 days; collection experience excellent'],
           ['Purchases', '$3,000k of materials in 1994, on net 30, paid when due'],
           ['Minimum cash', '$200k; spare cash earns 4% a year'],
-          ['Bank line (City Trust)', 'Up to $2,000k at 9%; repaid and off the books for at least 30 days; secured by receivables and stock'],
+          ['Bank line', 'Up to $2,000k at 9%; repaid and off the books for at least 30 days; secured by receivables and stock'],
           ['Long-term debt', '$450k at 9 5/8%, repaid $25k each June and December'],
           ['Taxes', '34%; $88k for 1993 due 15 March; $35k each 15 April, June, September and December'],
           ['Capacity', 'Projected 1994 volume approaches full capacity; capital spending equal to depreciation']].map(r => `<tr><td style="text-align:left">${r[0]}</td><td style="text-align:left">${r[1]}</td></tr>`).join('')}</table>` })));

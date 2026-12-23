@@ -112,6 +112,7 @@
      cfg: {width,height, x:{min,max,fmt,label}, y:{min,max,fmt,label}, series:[{name,color,data:[[x,y]],width,dash}],
            marks:[{x, label}], dots:[{x,y,color,label}], tipFmt:(x, vals)=>html, onPick:x=>{} } */
   function lineChart(el, cfg) {
+    el.classList.add('lc');
     el.innerHTML = '';
     const W = cfg.width || 720, H = cfg.height || 340, m = { l: 52, r: 18, t: 14, b: 42 };
     const X = lin(cfg.x.min, cfg.x.max, m.l, W - m.r), Y = lin(cfg.y.min, cfg.y.max, H - m.b, m.t);

@@ -207,6 +207,11 @@ label.check { display: flex; align-items: center; gap: 8px; font-size: .9rem; cu
 .chart text { fill: var(--text-2); font: 12px var(--sans); }
 .chart .axis line, .chart .axis path { stroke: var(--border-strong); }
 .chart .gridl { stroke: var(--grid); stroke-width: 1; }
+/* every lineChart, also outside a .chart box: readable axis text and grid in light and dark */
+.lc svg { overflow: visible; }
+.lc:not(.chart) text { fill: var(--text-2); font-size: 14px; }
+.lc .axis line { stroke: var(--border-strong); }
+.lc .gridl { stroke: var(--grid); stroke-width: 1; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .84rem; color: var(--text-2); margin: 4px 0 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }

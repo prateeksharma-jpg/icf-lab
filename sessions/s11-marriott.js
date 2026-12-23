@@ -1,4 +1,4 @@
-/* Marriott Corporation: The Cost of Capital (HBS 9-289-047), April 1988 data.
+/* Marriott Corporation: The Cost of Capital, April 1988 data.
    Engine reproduces the class solution (Mariott Case.xlsx, Sheet1) exactly in its base case. */
 (function () {
   'use strict';

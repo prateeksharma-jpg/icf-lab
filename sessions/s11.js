@@ -362,7 +362,7 @@
     rebuildControls();
 
     el.append(h('div', { class: 'card' },
-      h('div', { class: 'kicker' }, 'HBS case 9-289-047 · April 1988'),
+      h('div', { class: 'kicker' }, 'Marriott case · April 1988'),
       h('h2', null, 'Marriott Corporation: divisional costs of capital'),
       h('p', { class: 'lede', html: 'Every number below comes live from the case exhibits. The default settings reproduce the class solution exactly. Change one assumption at a time and watch which hurdle rates move, and by how much.' }),
       baseNote));
